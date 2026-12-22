@@ -1,0 +1,93 @@
+<!--meta
+{ "path": "/openclaw-setup/", "type": "service",
+  "title": "OpenClaw Setup Service for Small Business",
+  "desc": "What OpenClaw setup involves, the steps from the official docs, and a safe first configuration for a business. Independent help by phone and screen share.",
+  "crumb": "OpenClaw setup",
+  "h1": "OpenClaw setup for a business, done carefully",
+  "answer": "OpenClaw setup means installing a free, open-source AI assistant on a computer you control, connecting it to an AI model, and linking a chat channel. The basic install is short. The real work for a business is the second half: a separate machine, limited channels, restricted tools and approvals before anything risky runs.",
+  "service": "OpenClaw setup and configuration help",
+  "topic": "OpenClaw setup",
+  "cta_h": "Want a second pair of eyes on your OpenClaw setup?",
+  "cta_p": "Tell us what you'd like OpenClaw to do and which computer it would live on. We'll say whether it's a good fit and suggest a safe first job for it.",
+  "faqs": [
+    {"q": "Is OpenClaw free?", "a": "The software is. It's open source under the MIT license, and the project's README says there is no paid tier or hosted service. You may still pay for the AI model it uses, the computer or server it runs on, and a separate phone number if you connect one. An assistant that checks in on a schedule uses model tokens every time it runs, so set a spending limit with your model provider before you switch that on."},
+    {"q": "Can I install OpenClaw on Windows?", "a": "Yes. As of December 22, 2026, the official docs describe the native Windows Hub app as the easiest desktop route, and also support a PowerShell installer and a WSL2 setup. Whichever you choose, we'd still put it on a spare PC or a separate Windows account instead of the computer where you do payroll and banking."},
+    {"q": "Are you part of the OpenClaw project?", "a": "No. We're an independent service of Eye To Ad Media in Denver. We are not affiliated with, endorsed by or certified by the OpenClaw project or the OpenClaw Foundation. The software is theirs, and their documentation is the authority on how it works. We help business owners plan, configure and look after their own installation."},
+    {"q": "Should I connect OpenClaw to my own WhatsApp number?", "a": "The project advises against it. Its personal assistant guide recommends a second number for the assistant, because linking your own account turns every message you receive into something the agent reads. For a business that could include customer details, supplier disputes and family chats. Start with a separate number, or a separate Telegram bot, that only you can message."},
+    {"q": "How much does OpenClaw setup help cost?", "a": "We don't publish a fixed price for OpenClaw work, because a one-person test on a spare laptop and a shared team install are very different jobs. We look first, then quote in writing. If a simpler ready-made agent would do the job, we'll say so, and our <a href=\"/ai-agent-cost/\">AI agent cost page</a> lists the starting prices for those."},
+    {"q": "Can you fix an OpenClaw install that somebody else set up?", "a": "Yes, that's a normal request. We'd begin with the version number, the output of the built-in security audit, the list of connected channels and the list of installed skills. Those four things usually show where to look next. Please don't email us keys, tokens or passwords. We can go through the settings together on a screen share while you stay in control."}
+  ],
+  "related": [
+    ["/guides/is-openclaw-safe/", "Is OpenClaw safe?", "The documented problems, the fixes and a lock-down checklist"],
+    ["/ai-agent-security/", "AI agent security help", "For any agent that touches email, files or customer data"],
+    ["/managed-ai-agents/", "Managed AI agents", "Someone to handle updates and checks after setup"] ] }
+-->
+<section>
+<h2>What is OpenClaw?</h2>
+<p>OpenClaw is an open-source AI assistant that runs on your own computer or server and talks to you through chat apps you already use. The <a href="https://github.com/openclaw/openclaw">official GitHub page</a> lists WhatsApp, Telegram, Slack, Discord, Teams, iMessage, Google Chat and Signal among its channels. It's published under the MIT license and developed by the OpenClaw Foundation, a nonprofit (checked December 22, 2026).</p>
+<p>A regular chatbot answers questions. OpenClaw can also use tools: read files, browse the web, run commands and work on a schedule. The part that stays running and connects everything is called the <strong>Gateway</strong>. Whoever controls the Gateway controls the assistant, so most good setup decisions come back to protecting it.</p>
+<aside class="note"><p><strong>We're independent.</strong> AI Agent Helpers is not affiliated with, endorsed by or sponsored by the OpenClaw project. We help owners set up and look after software that somebody else makes.</p></aside>
+</section>
+
+<section>
+<h2>What do you need before you start?</h2>
+<ul class="check">
+<li><strong>A computer that can stay on.</strong> For a business, use a spare machine, a small server or at least a separate user account.</li>
+<li><strong>A current version of Node.js</strong>, the program OpenClaw runs on. On December 22, 2026 the docs asked for 24.16.0 or later on the 24 line, or 26.1.0 or later, and pointed to 24.24.0 or 26.15.1 and up for security fixes.</li>
+<li><strong>Access to an AI model.</strong> That can be a provider sign-in, an API key or a model running on your own hardware.</li>
+<li><strong>One chat channel</strong>, with its own bot or phone number.</li>
+<li><strong>One job in mind.</strong> "Help with everything" is how an assistant ends up with access to everything.</li>
+<li><strong>A named owner.</strong> One person approves changes, reads the logs and installs updates.</li>
+</ul>
+<p>If the job is still fuzzy, sort that out first. Our <a href="/guides/how-to-set-up-an-ai-agent/">do-it-yourself agent guide</a> has a one-page job description you can copy.</p>
+</section>
+
+<section>
+<h2>What are the OpenClaw setup steps?</h2>
+<p>This outline follows the project's own <a href="https://docs.openclaw.ai/start/getting-started">Getting Started page</a> as it read on December 22, 2026. OpenClaw changes often, so take the exact install command from that page on the day you do it, never from a video, a forum post or a search ad.</p>
+<ol class="steps">
+<li><h3>Read the security guide</h3><p>The project itself tells new users to review it during a fresh install. Do it before you connect a real account.</p></li>
+<li><h3>Install from the official source</h3><p>There are installers for macOS, Linux and Windows, plus Docker, Nix and npm routes. The installer starts a setup wizard.</p></li>
+<li><h3>Go through onboarding</h3><p>Quick start finds or asks for your AI model access, tests it, asks about running in the background and opens a chat. Custom setup shows more of the choices.</p></li>
+<li><h3>Decide whether it runs all the time</h3><p>Saying yes installs the Gateway as a background service. While you're still testing, it's fine to say no and run it in a window you can close.</p></li>
+<li><h3>Check that it's healthy</h3><p>Run <code>openclaw gateway status</code>. If something looks wrong, <code>openclaw doctor</code> reports problems and <code>openclaw triage</code> runs read-only health checks.</p></li>
+<li><h3>Chat in the dashboard first</h3><p>Run <code>openclaw dashboard</code> and send a few messages there. You can learn how it behaves before any phone or chat app is connected.</p></li>
+<li><h3>Lock it down, then add one channel</h3><p>Apply the settings below, run <code>openclaw security audit</code>, and only then link a chat app. The docs call Telegram the fastest one to set up for phone chat.</p></li>
+</ol>
+</section>
+
+<section>
+<h2>What does a safe first configuration look like?</h2>
+<p>Some defaults are cautious: the Gateway normally listens only on its own computer, and most channels make strangers go through a pairing step. Two defaults deserve attention. Sandboxing is off until you turn it on, and commands on the host can run without asking you. The docs offer a <a href="https://docs.openclaw.ai/gateway/security/hardened-baseline">hardened baseline</a> that starts tight, and we think that's the right place for a business to begin.</p>
+<div class="tbl"><table>
+<thead><tr><th scope="col">Decision</th><th scope="col">Good first choice</th><th scope="col">Setting to look for</th></tr></thead>
+<tbody>
+<tr><td>Where it runs</td><td>Spare machine or separate account, with no saved banking or payroll logins</td><td>A choice you make before installing</td></tr>
+<tr><td>Who can reach the Gateway</td><td>Only the computer it runs on, with a long random token</td><td><code>gateway.bind</code> set to loopback, <code>gateway.auth.mode</code> set to token</td></tr>
+<tr><td>Who can message it</td><td>You, and nobody else for now</td><td><code>dmPolicy</code> set to allowlist, with your ID in <code>allowFrom</code></td></tr>
+<tr><td>Group chats</td><td>None at first; later, only when it's mentioned by name</td><td><code>requireMention</code> set to true</td></tr>
+<tr><td>Tools</td><td>Messaging only, then add one at a time</td><td><code>tools.profile</code> set to messaging</td></tr>
+<tr><td>Running commands</td><td>Blocked; later, ask every time it's something new</td><td><code>tools.exec.mode</code> set to deny, then ask</td></tr>
+<tr><td>Files</td><td>One working folder holding copies, not originals</td><td><code>tools.fs.workspaceOnly</code> set to true</td></tr>
+</tbody></table></div>
+<p>Approvals are useful, but know their limits. The docs say they reduce accidental damage and aren't a security wall between users, and they don't cover browser automation. An agent with an open browser session in your bank can do harm without running a single command, so don't sign that browser in to anything important.</p>
+<h3>If your staff will share it</h3>
+<p>The project treats one Gateway as one circle of trust. That suits a small team whose members trust each other. It isn't built to keep two hostile users apart, so contractors, customers or separate clients need separate Gateways and separate credentials.</p>
+</section>
+
+<section>
+<h2>What is a sensible first job?</h2>
+<p>Pick something that's helpful even when it's wrong. For example, a contractor could drop copies of the day's job notes into the working folder and ask for a summary each afternoon. Nothing gets sent to a customer, and a mistake costs a minute of reading.</p>
+<p>Leave these for much later, if ever: sending email without review, moving money, changing your website, or reading an inbox that anyone in the world can write to. That last one surprises people. Our explanation of <a href="/guides/prompt-injection/">how a plain email can mislead an agent</a> shows why.</p>
+</section>
+
+<section>
+<h2>What do we help with?</h2>
+<div class="cards">
+<div class="card"><h3>Deciding if it fits</h3><p>OpenClaw is flexible and hands-on. If you want something that needs less care, we'll suggest a simpler tool.</p></div>
+<div class="card"><h3>Guided setup</h3><p>We work with you by phone and screen share. You type the passwords and keep the keys.</p></div>
+<div class="card"><h3>Locking it down</h3><p>We go through access, tools, skills and approvals, then run the built-in audit and explain each finding in plain English.</p></div>
+<div class="card"><h3>Repairing an install</h3><p>Stuck channels, surprise bills, odd behavior or an old version. This is part of our <a href="/ai-agent-support/">help for agents that misbehave</a>.</p></div>
+</div>
+<p>You'll finish with a short written record: what's installed, what it can reach, who can message it, how to stop it and how to update it. Keep that sheet even if you never call us again. Whoever looks after the assistant next will need it.</p>
+</section>

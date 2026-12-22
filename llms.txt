@@ -1,0 +1,39 @@
+# AI Agent Helpers
+
+> Hands-on help for US small businesses with AI agents: setup, repair, integration, security, training and ongoing care, including agents someone else built. A service of Eye To Ad Media, Denver, Colorado, since 2012. Phone 1-800-481-8638.
+
+## Services
+- [AI agent cost](https://aiagenthelpers.com/ai-agent-cost/): Real starting prices for AI agents, the monthly costs people forget, a worked example with the math shown, and how to spot a padded quote.
+- [AI Agent Integration](https://aiagenthelpers.com/ai-agent-integration/): Connect an AI agent to your calendar, CRM, phone, email and books without chaos. APIs, Zapier, Make, n8n and MCP explained, plus the safest order.
+- [AI Agent Security](https://aiagenthelpers.com/ai-agent-security/): The real AI agent risks for a small business and six controls that limit the damage: narrow access, own logins, approvals, safe keys, logs, an off switch.
+- [AI Agent Setup](https://aiagenthelpers.com/ai-agent-setup/): What a proper AI agent setup covers, what to have ready, and the seven stages from job sheet to live. Call a real person in Denver: 1-800-481-8638.
+- [AI Agent Support](https://aiagenthelpers.com/ai-agent-support/): AI agent giving wrong answers, looping, double-booking or stopped? First 10 minutes, a symptom table, and hands-on help, even if someone else built it.
+- [AI agent training](https://aiagenthelpers.com/ai-agent-training/): How to train an AI agent on your business and train your staff to work with it. Includes an instruction sheet you can copy and a set of test questions.
+- [AI automation](https://aiagenthelpers.com/ai-automation-services/): Find out when a simple automation beats an AI agent, which tool fits each job, and how to get help with Zapier, Make or n8n workflows you already have.
+- [AI consultant](https://aiagenthelpers.com/ai-consultant-for-small-business/): What an AI consultant should do on the first call, 10 questions to ask before you hire, the red flags, and what you should walk away with.
+- [AI receptionist](https://aiagenthelpers.com/ai-receptionist-for-small-business/): How to choose, set up or fix an AI receptionist: what it should say, when to hand off, call-recording consent, 12 test calls and what drives the cost.
+- [Managed AI Agents](https://aiagenthelpers.com/managed-ai-agents/): Managed AI agents get weekly checks, monthly tests and someone watching for expired logins and retired models. See the full routine. From $99 a month.
+- [OpenClaw setup](https://aiagenthelpers.com/openclaw-setup/): What OpenClaw setup involves, the steps from the official docs, and a safe first configuration for a business. Independent help by phone and screen share.
+
+## By industry
+- [Real estate](https://aiagenthelpers.com/industries/ai-agents-for-real-estate/): What AI agents for real estate can do from first lead to closing day, plus the Fair Housing wording and steering traps to test for before you go live.
+- [Accountants](https://aiagenthelpers.com/industries/ai-for-accountants/): Use AI for accountants to chase documents, send organizers and sort the inbox. See what Section 7216 and the FTC Safeguards Rule mean for the setup.
+- [Dentists](https://aiagenthelpers.com/industries/ai-for-dentists/): AI for dentists explained: what a dental AI receptionist can book, how to handle recall and no-shows, and the HIPAA agreement you need signed first.
+- [HVAC companies](https://aiagenthelpers.com/industries/ai-for-hvac-companies/): How an AI agent handles no-heat calls, dispatch rules, tune-up renewals and open estimates, and which calls must always go straight to a person.
+- [Insurance agents](https://aiagenthelpers.com/industries/ai-for-insurance-agents/): AI for insurance agents can gather quote facts, prep certificates and take first claim calls. It must never bind or promise coverage. Here's the setup.
+- [Law firms](https://aiagenthelpers.com/industries/ai-for-law-firms/): Where an AI agent for law firms fits: intake facts, conflicts hand-off and deadline reminders. Plus what the ethics opinions say about client data.
+
+## Guides
+- [AI agent examples](https://aiagenthelpers.com/guides/ai-agent-examples/): 15 practical AI agent examples for small business: what starts each job, what the agent does, what you approve, and the three to try first.
+- [AI agent testing](https://aiagenthelpers.com/guides/ai-agent-testing/): Test an AI agent with a spreadsheet, no code needed. Sample questions, pass marks based on risk, a copyable test sheet and a re-test list.
+- [AI agent vs chatbot](https://aiagenthelpers.com/guides/ai-agent-vs-chatbot/): See the same customer request handled by a chatbot and by an AI agent, then use a short test to pick one, both or neither for your business.
+- [AI policy template](https://aiagenthelpers.com/guides/ai-policy-template/): Copy a one-page AI use policy for your small business, then adapt each part: approved tools, private data, human review, AI agents, mistakes.
+- [How to set up an AI agent](https://aiagenthelpers.com/guides/how-to-set-up-an-ai-agent/): How to set up an AI agent in an afternoon: pick one job, copy our job description template, connect it read-only, test 20 real examples, then go live.
+- [Is OpenClaw safe?](https://aiagenthelpers.com/guides/is-openclaw-safe/): Is OpenClaw safe for business? Dated advisories, the malicious skills problem, what the project says itself, and a lock-down checklist you can use today.
+- [Prompt injection](https://aiagenthelpers.com/guides/prompt-injection/): What a prompt injection attack is, a harmless everyday example, why a filter isn't enough, and a table of safeguards for each thing your AI agent can do.
+- [Why AI agents fail](https://aiagenthelpers.com/guides/why-ai-agents-fail/): Made-up answers, double bookings, silent stops. See the specific reasons AI agents fail, how to spot each one and the fix to try first.
+
+## Tools and contact
+- [Free AI agent checkup](https://aiagenthelpers.com/ai-agent-checkup/): eight questions, a score and what to fix first.
+- [Contact](https://aiagenthelpers.com/contact/): ask for a free agent plan.
+- [Cost](https://aiagenthelpers.com/ai-agent-cost/): published starting prices.

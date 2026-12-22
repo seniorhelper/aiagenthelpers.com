@@ -1,0 +1,96 @@
+<!--meta
+{ "path": "/ai-agent-support/", "type": "service",
+  "title": "AI Agent Support: Fix an Agent That's Not Working",
+  "desc": "AI agent giving wrong answers, looping, double-booking or stopped? First 10 minutes, a symptom table, and hands-on help, even if someone else built it.",
+  "crumb": "AI Agent Support",
+  "h1": "AI agent support when your agent stops working",
+  "answer": "If your AI agent is not working, pause it first, cut its access to anything it could damage, and save the logs before changing a setting. Then match the symptom to a cause. Expired logins, outdated facts, missing stop rules and changed connections explain many failures, and you can check most of them yourself.",
+  "service": "AI agent support and repair",
+  "topic": "Fixing an AI agent that is not working",
+  "cta_h": "Agent acting up? Tell us what it did.",
+  "cta_p": "Call 1-800-481-8638 or describe the problem in the form. We look first, then quote in writing. It doesn't matter who built it.",
+  "faqs": [
+    {"q": "Can you fix an AI agent that someone else built?", "a": "Yes, that's a large part of why this service exists. We need a way in that you control: an invited user on the automation tool, the AI provider account and whatever the agent connects to. If the original builder holds those accounts, recovering or replacing them is step one. We'll also tell you if rebuilding makes more sense than repairing."},
+    {"q": "How much does AI agent troubleshooting cost?", "a": "There's no list price for rescue work, because an expired login and a badly designed agent are very different repairs. We look first, then quote in writing, and you decide whether to go ahead. Having the job description, the last good date and a few bad examples ready keeps the looking part short. If the agent turns out not to be worth saving, that belongs in the answer too."},
+    {"q": "Why did my AI agent suddenly stop working?", "a": "A sudden stop with no change on your side usually points to something the agent depends on. Check for an expired or revoked login, a failed payment card, a spending limit that was reached, a retired AI model, or an update to one of the connected apps. Look at the first failed run instead of the latest one. Its error message tends to name the culprit."},
+    {"q": "Why does my AI agent make things up?", "a": "It was asked something it had no reliable source for, and nothing told it to say so. Give it one current document to answer from, and add an instruction that it must hand off when the answer isn't there. Then test with questions you know the document doesn't cover. If it still invents answers, take that topic away from it until someone has reviewed the design."},
+    {"q": "Should I delete the agent and start over?", "a": "Not yet. Pause it and keep everything. The instructions, the connections and especially the logs tell you what the job really involves, even if the build is poor. Deleting also destroys your record of what customers were told. Rebuild when nobody can explain how it works, when it can't be given its own logins, or when each fix breaks something else."},
+    {"q": "Do I have to tell customers about the agent's mistake?", "a": "If someone was given a wrong price, a wrong time or a promise you can't keep, contact them quickly and correct it. It's fairer, and easier than arguing later. If private information went to the wrong person, legal notice duties may apply, and they vary by state and industry. Save the records and speak with your attorney before sending anything. This is general information, not legal advice."}
+  ],
+  "related": [
+    ["/managed-ai-agents/", "Ongoing care, so the next fault gets caught early", "What a weekly and monthly routine looks like after the repair."],
+    ["/guides/why-ai-agents-fail/", "The common reasons agents fail", "Useful reading if this is the second time it has broken."],
+    ["/ai-agent-security/", "Locking down what an agent can touch", "Worth doing before you switch it back on."] ] }
+-->
+<section>
+<h2>What should you do in the first 10 minutes?</h2>
+<p>Resist the urge to edit the instructions. People often "fix" the prompt first, which changes the evidence and leaves the agent running. Do this instead:</p>
+<ol class="steps">
+<li><h3>Minutes 0 to 2: pause it</h3><p>Turn off the workflow, schedule or phone forwarding that starts the agent. Look for a toggle marked Active, Published or On. If you can't find it, remove what feeds it: unlink the web form, or point the phone line back to a person.</p></li>
+<li><h3>Minutes 2 to 5: take away its keys</h3><p>If it's still acting, or you can't get into it, cut the access from the other end. In Google, open <strong>myaccount.google.com/linkedapps</strong>, choose the app, select See details, then Remove access. Google <a href="https://support.google.com/accounts/answer/13533235">documents the steps here</a> (checked December 22, 2026). Other systems have a similar page called Connected apps, Integrations or API keys.</p></li>
+<li><h3>Minutes 5 to 8: save the evidence</h3><p>Export the run history, or screenshot it if there's no export. Some tools delete old runs automatically, so don't leave this for tomorrow. Copy the current instructions into a dated document too.</p></li>
+<li><h3>Minutes 8 to 10: cover the job</h3><p>Name the person who does this work by hand until further notice. Then list any customers the agent dealt with since the last time you know it was right.</p></li>
+</ol>
+<aside class="note"><p><strong>Money, medical details or passwords involved?</strong> Treat it as a security event, not a glitch. Replace the keys the agent used, call your bank or software provider directly, and get professional advice before you turn anything back on.</p></aside>
+</section>
+<section>
+<h2>AI agent troubleshooting: match the symptom to the cause</h2>
+<p>Find the row closest to what you're seeing. The last column is something an owner can check without touching code.</p>
+<div class="tbl"><table>
+<thead><tr><th scope="col">Symptom</th><th scope="col">Likely cause</th><th scope="col">Check this yourself first</th></tr></thead>
+<tbody>
+<tr><td>Gives wrong prices, hours or policies</td><td>It's reading an old document, or has no source and is guessing</td><td>Search your shared folders for every file with a price in it. How many versions exist?</td></tr>
+<tr><td>Stopped running completely</td><td>Expired login, declined card, usage limit reached, workflow switched off</td><td>Open the run history and read the first red entry. Then check billing on each account.</td></tr>
+<tr><td>Runs, but nothing arrives</td><td>The last step fails quietly, or output goes to the wrong place</td><td>Look in Sent, Spam and Drafts. Follow one run from start to end.</td></tr>
+<tr><td>Loops or sends the same message repeatedly</td><td>It reacts to its own output, or retries with no limit</td><td>See whether its replies land in the same inbox it watches. Look for a maximum-steps or retry setting.</td></tr>
+<tr><td>Double-books appointments</td><td>Two calendars, a time zone mismatch, or no second check just before booking</td><td>Compare the time zone in the calendar, the agent and the booking tool. Is a personal calendar missing?</td></tr>
+<tr><td>Costs jumped</td><td>A loop, long histories sent on every run, a pricier model, or junk traffic</td><td>In the AI provider's usage page, group by day and by model. Find the day it changed.</td></tr>
+<tr><td>Was fine, now sounds different</td><td>The model or the instructions changed</td><td>Ask who edited it last. Check which model name is selected.</td></tr>
+<tr><td>Ignores a rule you gave it</td><td>Rules conflict, or the rule is a request with no actual block behind it</td><td>Read the whole instruction text aloud. Does a later line contradict the rule?</td></tr>
+<tr><td>Did something nobody asked for</td><td>Too much access, or it obeyed text inside an email or web page</td><td>Keep it off. Save the message it was handling, then read about <a href="/guides/prompt-injection/">prompt injection</a>.</td></tr>
+</tbody></table></div>
+<p>Change one thing at a time and rerun the same failing example. If you change the instructions, the model and the calendar connection together, you won't know which one worked, or which one will break next month.</p>
+</section>
+<section>
+<h2>What if the person who built it has vanished?</h2>
+<p>It's a common spot to be in: the freelancer has gone quiet, the agent is broken and nobody has the logins. Work through ownership before you worry about the technology.</p>
+<ul class="check">
+<li><strong>Follow the money.</strong> Search 12 months of card statements for AI, automation, hosting and phone charges. Each one is an account somebody owns.</li>
+<li><strong>Search your inbox.</strong> Try "verify your email", "invited you to" and "API key" to find where accounts were opened.</li>
+<li><strong>Check the admin lists.</strong> In your email, CRM and calendar, look for users and connected apps you don't recognize.</li>
+<li><strong>Write to the builder once, politely.</strong> Ask for ownership transfer, not passwords. Keep a copy.</li>
+<li><strong>Don't cancel the card yet.</strong> An unpaid account may be closed along with your data. Export first.</li>
+</ul>
+<pre class="copy">Hi [name],
+We're moving support for our AI agent in-house. Please transfer
+ownership of these accounts to [business email] by [date]:
+- the automation or workflow account
+- the AI provider account
+- any phone numbers, domains or databases used
+Please also send an export of the workflow, the current
+instructions, and a list of anything running under your own accounts.
+We'll remove your access once the transfer is confirmed. Thank you.</pre>
+<p>If nothing comes back, the agent can often be rebuilt from its behavior, your run history and the job itself. Your next build should follow a <a href="/ai-agent-setup/">setup process that keeps ownership with you</a>.</p>
+</section>
+<section>
+<h2>Repair, limit or replace?</h2>
+<p>Once you know the cause, there are three sensible outcomes.</p>
+<div class="cards">
+<div class="card"><h3>Repair</h3><p>The design is sound and one part failed: a login, a document, a time zone. Fix it, rerun old examples and switch it back on with approval turned on for a while.</p></div>
+<div class="card"><h3>Limit</h3><p>It does part of the job well. Keep the part that works, such as sorting and drafting, and give the risky part back to a person.</p></div>
+<div class="card"><h3>Replace</h3><p>Nobody can explain it, it can't be tested, or it costs more to supervise than it saves. Keep the records and retire it.</p></div>
+</div>
+</section>
+<section>
+<h2>What to send us when you ask for AI agent help</h2>
+<p>You don't need a technical write-up. Six lines are enough to get a useful first conversation going:</p>
+<ol>
+<li>What the agent is supposed to do, in one sentence.</li>
+<li>What it did instead, with one or two examples. Black out customer details.</li>
+<li>The last date you're confident it worked.</li>
+<li>Anything that changed around then: staff, passwords, software, prices.</li>
+<li>Which tools it uses, as far as you know.</li>
+<li>Whether it's paused right now.</li>
+</ol>
+<p>Please leave out passwords and keys. If we take it on, you invite us as a user and remove us afterward. Not sure it's broken, just uneasy about it? The <a href="/ai-agent-checkup/">agent checkup</a> is a quicker place to start.</p>
+</section>

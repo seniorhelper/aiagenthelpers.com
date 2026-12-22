@@ -1,0 +1,88 @@
+<!--meta
+{ "path": "/managed-ai-agents/", "type": "service",
+  "title": "Managed AI Agents: Monitoring and Maintenance",
+  "desc": "Managed AI agents get weekly checks, monthly tests and someone watching for expired logins and retired models. See the full routine. From $99 a month.",
+  "crumb": "Managed AI Agents",
+  "h1": "Managed AI agents: someone keeping an eye on yours",
+  "answer": "Managed AI agents are agents with a person responsible for them after launch. That person reads samples of the work, checks logins, costs and errors, reruns tests after changes, and updates facts when your business changes. Without that care, an agent can keep running while its answers slowly go out of date.",
+  "service": "Managed AI agents and AI agent maintenance",
+  "topic": "Ongoing care for an AI agent",
+  "cta_h": "Who's checking your agent this week?",
+  "cta_p": "If the answer is nobody, let's talk. Tell us what the agent does and which tools it uses, and we'll suggest a sensible care routine.",
+  "faqs": [
+    {"q": "What does AI agent maintenance cost?", "a": "Our published starting price for ongoing care is $99 a month per agent, confirmed in writing before work begins. What moves it is how many systems the agent touches, how much of its work needs reading and how costly a mistake would be. AI usage and software subscriptions are separate bills, so ask any provider to show you which charges are theirs and which are passed through."},
+    {"q": "Can you manage an AI agent you didn't build?", "a": "Yes. It begins with a look at how it was put together, because nobody can responsibly watch over something they don't understand. We'd need the job description, the account list and a record of past runs. If any of that is missing, recreating it comes first. If the agent is currently misbehaving, <a href=\"/ai-agent-support/\">repair comes before care</a>."},
+    {"q": "Do AI agents need maintenance if nothing changes?", "a": "Something always changes, just not always on your side. Software companies update their connections, AI providers retire models, logins expire and customers ask new questions. A quiet agent that nobody checks can be working perfectly or failing silently, and you can't tell which from the outside. A short weekly look is what separates the two."},
+    {"q": "What should AI agent monitoring track?", "a": "Start with five numbers: runs completed, runs failed, handoffs to a person, cost per completed job and corrections made by staff. Then read a handful of real conversations, since numbers won't tell you the tone was off. Set alerts for no activity as well as for errors. An agent that normally handles ten inquiries a day and suddenly handles none may not record an error at all."},
+    {"q": "Can my own staff look after the agent?", "a": "Often, yes. If the agent does one simple job, a careful office manager with the routine on this page can handle most of it. The harder parts are swapping models, repairing connections and testing after a change. Some businesses split it: staff do the weekly reading and an outside helper takes the monthly tests and repairs. <a href=\"/ai-agent-training/\">Team training</a> makes that split work."}
+  ],
+  "related": [
+    ["/ai-agent-cost/", "What an agent costs to run", "Separates build, care and usage charges."],
+    ["/guides/ai-agent-testing/", "Building a test set you can reuse", "The monthly check depends on having one."],
+    ["/ai-agent-support/", "Help for an agent that's already broken", "Start here if it's failing today."] ] }
+-->
+<section>
+<h2>Why do AI agents need looking after?</h2>
+<p>Ordinary software usually fails loudly. You click, and an error appears. An agent can fail while sounding perfectly confident. It goes on answering, only now it's quoting your spring prices in December.</p>
+<p>That slow slide is called drift. In most cases the agent hasn't changed at all. The world around it has.</p>
+<div class="tbl"><table>
+<thead><tr><th scope="col">What drifts</th><th scope="col">Why it happens</th><th scope="col">What you'd notice</th><th scope="col">What catches it</th></tr></thead>
+<tbody>
+<tr><td>The AI model</td><td>Providers retire old versions</td><td>Runs fail, or the replacement words things differently</td><td>A calendar of retirement dates, plus a retest</td></tr>
+<tr><td>Logins</td><td>Access expires, passwords change, staff leave</td><td>One connection goes quiet</td><td>A test read of each system</td></tr>
+<tr><td>Your facts</td><td>New prices, hours, staff or service areas</td><td>Polite, wrong answers</td><td>A single fact sheet with an owner</td></tr>
+<tr><td>Connected apps</td><td>A field is renamed or a form is redesigned</td><td>Blank or misplaced details in records</td><td>Comparing five records with their source</td></tr>
+<tr><td>Customer questions</td><td>Seasons, promotions, news</td><td>More handoffs and more "I'm not sure"</td><td>Reading what it couldn't answer</td></tr>
+<tr><td>Cost</td><td>Longer conversations, extra steps, new rates</td><td>A higher bill for the same work</td><td>Cost per completed job, not just the total</td></tr>
+</tbody></table></div>
+</section>
+<section>
+<h2>Two examples of drift with dates attached</h2>
+<h3>Models get retired on a schedule</h3>
+<p>Anthropic, which makes the Claude models, publishes a <a href="https://platform.claude.com/docs/en/about-claude/model-deprecations">model retirement list</a>. As of December 22, 2026, it says Claude Sonnet 4.5 was retired on November 30, 2026, on the platforms Anthropic operates, after notice on September 30. Claude Opus 4.5 is due to follow on January 22, 2027. The company commits to at least 60 days' notice for publicly released models, and says requests to a retired model fail.</p>
+<p>Sixty days is plenty of time if somebody reads the notice. It's no help if the email goes to a freelancer who left in the summer. So the first maintenance question is simple: which address gets the provider's emails, and who opens them?</p>
+<h3>Logins expire quietly</h3>
+<p>Google's <a href="https://developers.google.com/identity/protocols/oauth2">developer documentation</a> lists reasons a connected app can lose its long-term access (checked December 22, 2026). They include six months without use, and a password change when the connection covers Gmail. An app left in "Testing" status, with outside users, generally gets access that lasts only seven days.</p>
+<p>That last one explains a puzzling pattern: an agent that works after every reconnection, then dies about a week later. Reconnecting it again won't cure it. The app's publishing status needs attention.</p>
+</section>
+<section>
+<h2>What does a maintenance routine look like?</h2>
+<p>Here's a rhythm that suits a typical small-business agent. Copy it and run it yourself, or use it to judge what a provider is offering.</p>
+<ol class="steps">
+<li><h3>Daily: let alerts do the work</h3><p>Nobody should have to stare at a dashboard. Set three alerts: a failed run, spending above a daily amount, and no activity during hours when there should be some. Send them to a shared address, not one person's phone.</p></li>
+<li><h3>Weekly: read ten</h3><p>Open ten recent pieces of work, chosen at random. Add every one that was handed to a person. Mark each as right, wrong or awkward. Write one line about anything you'd change. If two or more are wrong, turn approval back on for that type of work.</p></li>
+<li><h3>Monthly: test and tidy</h3><p>Rerun your saved test examples and compare them with last month. Confirm every connection still reads and writes properly. Check the fact sheet against your real prices. Look at cost per completed job. Read the providers' retirement and change notices.</p></li>
+<li><h3>Quarterly: question the job</h3><p>Does it still need all the access it has? Has anyone who left the company still got a login? Try the off switch. Then ask the bigger question: is this agent still worth what it costs?</p></li>
+<li><h3>After any change: retest first</h3><p>New model, new instructions, new price list or new calendar: run the test examples before customers see the result. Keep the old version so you can go back.</p></li>
+</ol>
+<aside class="note"><p><strong>Keep a change log.</strong> A shared document with four columns will do: date, what changed, who changed it, test result. When something breaks, that page is often the fastest route to the answer.</p></aside>
+</section>
+<section>
+<h2>What's included in managed care, and what isn't?</h2>
+<p>"Managed" is used loosely, so pin it down in writing. Some offers cover only the hosting, which means they'll notice when the server is down but not when the answers are wrong. A care agreement should state which of these jobs belong to whom:</p>
+<div class="cards">
+<div class="card"><h3>Watching</h3><p>Alerts, failed runs, spending, and reading samples of actual work. Ask how many samples and how often.</p></div>
+<div class="card"><h3>Upkeep</h3><p>Renewing connections, moving to a new model before the old one retires, and editing the fact sheet when you send changes.</p></div>
+<div class="card"><h3>Testing</h3><p>Rerunning a fixed set of examples monthly and after each change, with the results shared with you.</p></div>
+<div class="card"><h3>Reporting</h3><p>A short note in plain English: what it handled, what it got wrong, what was changed and what it cost.</p></div>
+</div>
+<p>New features, extra connections and a second job for the agent are normally separate projects. So is rescue work on something that was never built properly. Your part doesn't disappear either: you still have to tell someone when prices change, and make the judgment calls the agent hands back.</p>
+</section>
+<section>
+<h2>A monthly report you can ask for</h2>
+<p>This is a blank format, not real results. If your current provider can't fill it in, you've learned something useful.</p>
+<pre class="copy">Agent: ____________   Month: ____________
+Jobs completed: ___   Failed: ___   Handed to a person: ___
+Samples read: ___     Right: ___    Wrong: ___   Awkward: ___
+AI and software cost: $___   Cost per completed job: $___
+Test set: ___ of ___ passed (last month: ___ of ___)
+Logins checked on: ____   Off switch tried on: ____
+Model in use: ____________   Retirement date, if announced: ____
+Changes made this month:
+Decisions we need from you:</pre>
+</section>
+<section>
+<h2>When is it fine to skip managed care?</h2>
+<p>If your agent only drafts things you read anyway, you're already checking it every day. The same goes for an internal helper that summarizes notes, where a slip costs a minute or two. Put the monthly test in your own calendar and save the fee.</p>
+<p>Paying for care makes sense when the agent talks to customers without review, books time, updates records or handles anything after hours. It also makes sense when you have several agents and no one person owns them. An <a href="/ai-receptionist-for-small-business/">AI receptionist</a> is a clear case, since callers rarely phone back to report that it got something wrong. Not sure which group you're in? The <a href="/ai-agent-checkup/">checkup tool</a> asks a few questions and points you one way or the other.</p>
+</section>

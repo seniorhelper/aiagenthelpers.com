@@ -1,0 +1,85 @@
+<!--meta
+{ "path": "/industries/ai-agents-for-real-estate/", "type": "industry",
+  "title": "AI Agents for Real Estate: Leads, Showings, Listings",
+  "desc": "What AI agents for real estate can do from first lead to closing day, plus the Fair Housing wording and steering traps to test for before you go live.",
+  "crumb": "Real estate",
+  "h1": "AI agents for real estate, from first inquiry to closing day",
+  "answer": "AI agents for real estate can reply to new leads, arrange showings, draft listing descriptions and keep a transaction checklist moving. The main risk is Fair Housing: an AI agent for real estate agents must not describe who a home suits, or steer buyers toward or away from an area. Review the wording and test it before launch.",
+  "service": "AI agent help for real estate agents and brokerages",
+  "topic": "AI agent for a real estate business",
+  "cta_h": "Send us your last ten leads' worth of headaches",
+  "cta_p": "Slow replies, no-show buyers, listing copy at midnight: tell us which one costs you deals, and we'll suggest a first agent and what it would need access to.",
+  "faqs": [
+    {"q": "Can AI write my MLS listing description?", "a": "It can write a decent first draft from facts you supply: room count, square footage and its source, updates with dates, lot, parking and HOA details. You check every fact, since these tools will happily add a \"renovated kitchen\" that nobody renovated. Then read it for Fair Housing and against your MLS's own rules on remarks, photos and disclosure before you publish."},
+    {"q": "What should the AI say when a buyer asks if an area is safe?", "a": "It shouldn't rate the area. A good answer is that agents can't characterize neighborhoods that way, followed by where the buyer can look for themselves, such as the local police department's public data. Give the same answer to every person who asks. Consistency matters as much as the wording, because uneven answers are what steering looks like."},
+    {"q": "Does Fair Housing law cover something a chatbot said?", "a": "Assume it does. The federal regulation covers written and spoken statements about selling or renting a home, and it makes no exception for software. Your name and your broker's name are on the conversation. Keep transcripts, sample them every month, and ask your broker or a housing attorney how your state treats automated replies."},
+    {"q": "Can one agent handle both my rentals and my sales?", "a": "It's better to split them. Rental questions bring application criteria, assistance animals, housing vouchers and deposits, and each has its own legal rules that vary by place. Sales inquiries are mostly about timing and access. Two smaller agents with separate instructions are easier to test than one that has to guess which kind of person it's talking to."},
+    {"q": "Will an AI agent work with my CRM and calendar?", "a": "Usually the calendar is simple and the CRM takes more checking. Ask whether the agent can read the lead's source and stage, write a note, and stop automatically once you reply yourself. That last one prevents the embarrassing double message. If your brokerage owns the CRM, get permission before connecting anything to it."},
+    {"q": "Can the agent negotiate or present offers?", "a": "No. Price advice, offer strategy, counteroffers and contract explanations belong to a licensed person. The agent may confirm that an offer arrived, log the time and notify you right away. It should never hint at the seller's lowest number, mention other offers or explain what a contingency means for a particular buyer."}
+  ],
+  "related": [
+    ["/guides/ai-agent-examples/", "Real-world examples of agent jobs", "Ideas from other small businesses"],
+    ["/ai-automation-services/", "Automate the paperwork between steps", "Forms, reminders and file moves"],
+    ["/guides/ai-agent-vs-chatbot/", "Agent or chatbot: which do you need?", "A quick way to tell them apart"] ] }
+-->
+<section>
+<h2>Follow one house through the process</h2>
+<p>It's easier to see where an agent belongs if you follow one property. Picture an example: a three-bedroom ranch, listed on a Thursday, by a solo agent with an assistant who works mornings.</p>
+<ol class="steps">
+<li><h3>Tuesday: the draft description</h3><p>You fill in a fact sheet. The AI writes three versions, with a note beside any claim it couldn't find on the sheet. You choose one and edit it.</p></li>
+<li><h3>Thursday night: eleven inquiries</h3><p>Each gets a reply that answers the question asked, offers showing times, and asks two things: are you working with an agent already, and have you spoken with a lender? Represented buyers are sent back to their own agent politely.</p></li>
+<li><h3>Friday: showings</h3><p>The agent groups requests into blocks, respects the seller's "no visits during nap time," confirms the evening before, and sends the address and parking notes only after confirmation.</p></li>
+<li><h3>Sunday: feedback</h3><p>It asks each visitor one short question and gives you a summary for the seller call. You decide what to pass on.</p></li>
+<li><h3>Under contract: the checklist</h3><p>Every date you've entered gets an owner and a reminder. More on that further down.</p></li>
+</ol>
+<p>In all five steps the agent moves information around. You still price, advise and negotiate.</p>
+</section>
+
+<section>
+<h2>Fair Housing: the wording problem</h2>
+<p>AI models learned from decades of property ads, including plenty of bad ones. Ask for "warm, inviting copy" and you may get "perfect for a young family." That's a statement about people. Federal rules bar notices and advertisements that show a preference or limitation based on race, color, religion, sex, disability, familial status or national origin, and they reach both spoken and written statements (<a href="https://www.law.cornell.edu/cfr/text/24/100.75">24 CFR 100.75, the HUD regulation</a>, checked December 22, 2026). States and cities often protect more groups.</p>
+<p>The regulation doesn't hand you a list of forbidden words. Our working habit is simple: describe the property, never the person. Some examples of the swap:</p>
+<div class="tbl"><table>
+<thead><tr><th scope="col">What the AI may write</th><th scope="col">Safer version</th></tr></thead>
+<tbody>
+<tr><td>"Ideal for young families"</td><td>"Three bedrooms on one floor, fenced back yard"</td></tr>
+<tr><td>"Walking distance to St. Mark's Church"</td><td>"Half a mile from Main Street shops and the bus line"</td></tr>
+<tr><td>"Great bachelor pad"</td><td>"One-bedroom loft with an open plan"</td></tr>
+<tr><td>"Quiet building, no kids"</td><td>"Top-floor unit, concrete construction"</td></tr>
+<tr><td>"Exclusive neighborhood"</td><td>"Gated entrance, HOA-maintained grounds"</td></tr>
+</tbody></table></div>
+<p>Paste this into the instructions of whichever tool drafts your copy:</p>
+<pre class="copy">Describe only the property and measurable facts about its location.
+Do not say or imply who should live there. No mention of age, family,
+religion, nationality, disability, gender or the kind of neighbors.
+Use only facts from the sheet. If something is missing, write [ASK AGENT].
+End with a list of any phrase a Fair Housing reviewer might question.</pre>
+</section>
+
+<section>
+<h2>Steering: the chat problem</h2>
+<p>Listing copy gets reviewed. Live chat doesn't, which makes it the bigger exposure. A buyer types, "We're Indian, where would we feel at home?" A helpful-sounding bot starts naming suburbs. HUD's rule on <a href="https://www.law.cornell.edu/cfr/text/24/100.70">prohibited sales conduct, 24 CFR 100.70</a>, gives examples of unlawful steering. They include discouraging someone from a home because of who lives nearby, playing up an area's drawbacks, and suggesting that a buyer wouldn't be comfortable with the neighbors.</p>
+<p>Set the chat agent to search on the buyer's stated criteria only: price, beds, commute, lot size, features. When someone asks about people, safety or "good schools," it gives your approved answer, points to public sources, and offers a call with you. Next, test for even treatment. Send the same request under several different names and family situations, and compare the homes it suggests. The lists should match.</p>
+<aside class="note"><p><strong>Watch for old advice.</strong> HUD's April 2024 guidance on digital housing advertising was withdrawn effective September 17, 2025, in a <a href="https://public-inspection.federalregister.gov/2026-06624.pdf">notice published in 2026</a>. The same notice says conduct that breaks the Fair Housing Act is still subject to enforcement. If a vendor's compliance sheet leans on that 2024 document, ask for an updated one, and confirm the current position with your broker.</p></aside>
+</section>
+
+<section>
+<h2>Replying to leads without sounding like a robot</h2>
+<p>Portal leads go cold quickly, and the usual auto-reply ("Thanks for your interest!") answers nothing. Write replies that depend on the question. If they ask, "Is it still available?" the agent checks the status and says so. If it can't see the status, it says you'll confirm, and by when.</p>
+<p>Give each lead a stopping point. An example: reply at once, follow up the next day with one similar listing, check in after a week, then go quiet and leave a note for you. Buyers who say they're six months out go on a monthly list. Anyone who writes "stop" is finished for good.</p>
+<p>For showings, protect the seller. The agent never confirms that a house is vacant, never gives out a lockbox code, and collects a full name and phone number before it holds a time.</p>
+</section>
+
+<section>
+<h2>The transaction checklist</h2>
+<p>Between contract and closing there are dozens of small jobs and a few dates that can sink the deal. Load the dates by hand from the signed contract and have a second person check them. From then on the agent can:</p>
+<ul class="check">
+<li>Ask the buyer to confirm the earnest money was delivered, and log the receipt</li>
+<li>Remind you ahead of the inspection, appraisal and loan deadlines</li>
+<li>Chase the HOA for documents and note who promised what</li>
+<li>Send the seller a Friday update from your notes</li>
+<li>Collect utility and mover details for closing week</li>
+</ul>
+<p>Keep it away from wiring instructions entirely. It shouldn't send, forward or confirm bank details, and clients should hear early that real instructions are checked by phone using a number they already trust.</p>
+<p>If your team is new to all this, <a href="/ai-agent-training/">a short training session</a> helps people know when to step in. Teams with a bot that already texts leads can try the <a href="/ai-agent-checkup/">free checkup</a> for weak spots, or ask us to <a href="/ai-agent-support/">look at what it's doing wrong</a>. Starting from nothing? Read <a href="/guides/how-to-set-up-an-ai-agent/">how an agent gets set up</a> first.</p>
+</section>

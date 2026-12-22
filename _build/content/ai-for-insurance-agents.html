@@ -1,0 +1,78 @@
+<!--meta
+{ "path": "/industries/ai-for-insurance-agents/", "type": "industry",
+  "title": "AI for Insurance Agents: Quotes, COIs and Renewals",
+  "desc": "AI for insurance agents can gather quote facts, prep certificates and take first claim calls. It must never bind or promise coverage. Here's the setup.",
+  "crumb": "Insurance agents",
+  "h1": "AI for insurance agents, with the binding authority left out",
+  "answer": "AI for insurance agents fits the service desk: gathering quote details, preparing certificate requests, starting renewal reviews and taking the first facts of a claim. It must never bind coverage, confirm that a loss is covered, or change a policy. AI voice calls you place to people also need their consent under federal rules.",
+  "service": "AI agent help for insurance agencies",
+  "topic": "AI agent for an insurance agency",
+  "cta_h": "Which service request eats your CSRs' mornings?",
+  "cta_p": "Certificates, ID cards, renewals or claims calls: name the one that hurts and we'll sketch how an agent could take the first half of it. No charge for the plan.",
+  "faqs": [
+    {"q": "Can an AI agent bind a policy if the customer says yes?", "a": "It shouldn't, and your setup should make it impossible. Leave the binding step out of its permissions altogether; an instruction telling it not to isn't enough. The agent records that the customer wants to go ahead, says plainly that coverage hasn't started, and alerts a licensed person. Your carrier contracts spell out who has binding authority, and software isn't on that list."},
+    {"q": "Do I need permission before an AI voice calls my leads?", "a": "Generally yes. The FCC ruled in February 2024 that AI-generated voices count as artificial voices under the Telephone Consumer Protection Act, so prior express consent is required unless an exemption applies. Sales calls need that consent in writing. State laws may ask for more. Have counsel check your lead sources, particularly purchased lists, before a single call goes out."},
+    {"q": "Can it issue certificates of insurance automatically?", "a": "It can prepare nearly all of the request, and that's where most of the time goes. For a repeat holder with no special wording, some agencies may be comfortable with one-click staff approval. Anything asking for additional insured status, a waiver of subrogation or unusual contract language needs a person to check the policy and its endorsements first."},
+    {"q": "What if a caller asks, \"Am I covered for this?\"", "a": "The agent should say it can't answer coverage questions and that a licensed team member or the carrier's adjuster will. Then it takes the facts. Avoid soft phrases such as \"that's normally fine\" or \"you should be okay,\" because a customer may act on them. Test this with twenty different phrasings, including angry and tearful ones."},
+    {"q": "Can the agent compare quotes and recommend one?", "a": "Recommending limits or a carrier is advice, and that's a licensed person's work. An agent can lay out quotes your staff have already run in a plain table and mark where deductibles or limits differ. Your producer adds the recommendation and the reasons for it, and the file shows that a person gave it."}
+  ],
+  "related": [
+    ["/managed-ai-agents/", "Have someone look after your agent", "Monitoring, fixes and monthly changes"],
+    ["/guides/why-ai-agents-fail/", "Why AI agents go wrong", "Common causes and early signs"],
+    ["/ai-agent-integration/", "Connect an agent to your other systems", "What to ask about your management system"] ] }
+-->
+<section>
+<h2>Start with the sentences it must never say</h2>
+<p>In most trades a sloppy bot is embarrassing. In an insurance agency it can become an errors and omissions claim. A customer who hears "you're all set" will believe they're insured. So before you pick software, write the banned list and what to say in its place.</p>
+<div class="tbl"><table>
+<thead><tr><th scope="col">Never</th><th scope="col">Instead</th><th scope="col">Why</th></tr></thead>
+<tbody>
+<tr><td>"You're covered starting today."</td><td>"Nothing is in force yet. A licensed agent has to confirm it with you."</td><td>Only a person with authority can bind</td></tr>
+<tr><td>"That should be covered."</td><td>"The carrier decides that. I'll take the facts so they can start."</td><td>Coverage turns on policy wording and the loss</td></tr>
+<tr><td>"I've added the new truck."</td><td>"I've sent your request. It isn't active until you hear from us."</td><td>A request isn't an endorsement</td></tr>
+<tr><td>"You don't need flood."</td><td>"I'll have someone talk that through with you."</td><td>That's advice about risk</td></tr>
+<tr><td>"Your policy cancelled, but you can just pay now."</td><td>"I'm getting a person for you."</td><td>Reinstatement and lapse rules vary</td></tr>
+</tbody></table></div>
+<p>Repeat the "not in force yet" line in the follow-up text or email too. Voicemail and web chat deserve the same line, since people do leave messages like "add my son to the auto policy" on a Friday night and assume it's done.</p>
+</section>
+
+<section>
+<h2>Four service jobs, and how far the agent goes on each</h2>
+<h3>Quote intake</h3>
+<p>The agent's job is a complete file. For a home quote that means address, year built, roof age and material, updates to wiring and plumbing, prior claims, dogs, trampolines, pools, current carrier and expiry date. For a contractor it's trade, payroll, subcontractor costs, vehicles and any contract driving the request. The agent asks, reads the answers back and marks what the customer wasn't sure about. "I think the roof is ten years old" has to reach your producer as a guess, because a wrong answer on an application can cause trouble at claim time.</p>
+<h3>Renewals</h3>
+<p>Have it work the list 60 to 75 days ahead and ask what has changed: new drivers, a remodel, a home business, a teenager away at school, a short-term rental. Then sort the replies. No changes and a small premium move can get a friendly note. Big increases and life changes go to a producer with the details attached, early enough to remarket the account.</p>
+<h3>Certificates of insurance</h3>
+<p>The email usually says "need a COI ASAP, see attached." The agent can pull out the holder's name and address, the project, the date needed and any insurance wording in the contract, then line it up beside the current policy for a CSR. Keep one principle in front of everyone: a certificate describes coverage that exists. It doesn't create any. If the contract wants something the policy lacks, the answer is an endorsement request, not a creative certificate.</p>
+<h3>First call on a claim</h3>
+<p>Someone who has just been rear-ended doesn't need a menu. The agent asks whether anyone is hurt. If so, it tells them to call 911 and brings in a person. Otherwise it takes the time, the place, the vehicles, photos and police report number, gives the carrier's claims line, and alerts your office. It never comments on fault, coverage or what the settlement might be.</p>
+</section>
+
+<section>
+<h2>Consent rules for AI voice calls</h2>
+<p>Answering a call and placing one are different things in law. In a declaratory ruling released in February 2024, the Federal Communications Commission confirmed that voices generated by AI fall under the Telephone Consumer Protection Act's limits on artificial or prerecorded voices (<a href="https://docs.fcc.gov/public/attachments/FCC-24-17A1.pdf">FCC 24-17</a>, checked December 22, 2026). The ruling leaves no carve-out for technology that claims to be as good as a live agent. For a call you place to a consumer:</p>
+<ul class="check">
+<li>Get prior express consent, unless there's an emergency purpose or an exemption</li>
+<li>Get it in writing if the call advertises or sells</li>
+<li>Identify the business responsible for the call</li>
+<li>Offer the required way to opt out on sales calls, and honor it</li>
+</ul>
+<p>Store the proof with the lead: date, source, exact wording and phone number. If a vendor sells you leads and says they're "opted in," ask for that record on five random names. For many agencies the simplest course is to let AI take incoming calls while people make the outgoing ones.</p>
+</section>
+
+<section>
+<h2>Does the NAIC's AI bulletin apply to an agency?</h2>
+<p>The National Association of Insurance Commissioners adopted a model bulletin on AI on December 4, 2023. It's aimed at insurers, and it asks them to keep a written program governing how they use AI. By the <a href="https://content.naic.org/sites/default/files/legal-adoption-map-ai-model-bulletin.pdf">NAIC's own tracker, dated December 3, 2026</a>, 28 states plus the District of Columbia and Puerto Rico are listed as having adopted it. California, Colorado and New York appear separately with their own insurance-specific rules or guidance.</p>
+<p>So the bulletin speaks to your carriers more than to you. Even so, a carrier that has to account for AI may start asking its appointed agencies what they run. Keep a one-page record: what the agent does, which data it sees, who reviews it, and what happened when it got something wrong. Check your state insurance department's site too, as well as your carrier agreements and your E&amp;O policy. This is general information, not legal advice.</p>
+</section>
+
+<section>
+<h2>A two-week trial on certificates</h2>
+<ol class="steps">
+<li><h3>Collect 30 old requests</h3><p>Pick real ones, messy ones included, and remove personal details you don't need.</p></li>
+<li><h3>Let the agent prepare them on paper</h3><p>It fills in the request sheet. Nothing is sent. A CSR marks each one right, wrong or incomplete.</p></li>
+<li><h3>Read the misses</h3><p>Look for a pattern: wrong holder address, skipped contract wording, two projects blended into one.</p></li>
+<li><h3>Go live with approval on</h3><p>Every certificate still needs a click from staff. Count minutes saved and corrections made, then decide.</p></li>
+</ol>
+<p>You can run this yourself with our <a href="/guides/ai-agent-testing/">guide to testing agents</a>. If you'd like hands on it, we do <a href="/ai-agent-setup/">setup by phone and screen share</a>, including for agents another company sold you. And since quote files hold birth dates and license numbers, spend time on <a href="/ai-agent-security/">access and data limits</a> before going live.</p>
+</section>

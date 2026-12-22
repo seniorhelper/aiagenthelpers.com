@@ -1,0 +1,88 @@
+<!--meta
+{ "path": "/ai-agent-integration/", "type": "service",
+  "title": "AI Agent Integration: Calendar, CRM, Phone, Email",
+  "desc": "Connect an AI agent to your calendar, CRM, phone, email and books without chaos. APIs, Zapier, Make, n8n and MCP explained, plus the safest order.",
+  "crumb": "AI Agent Integration",
+  "h1": "AI agent integration with the tools you already use",
+  "answer": "AI agent integration means letting an agent read from and write to the software you already use, such as your calendar, CRM, phone and email. Connect one system at a time, start with read-only access, check what it sees, then allow small, reversible changes. Leave accounting and payments until last.",
+  "service": "AI agent integration",
+  "topic": "Connecting an AI agent to our software",
+  "cta_h": "Send us your software list",
+  "cta_p": "Tell us the calendar, CRM, phone and accounting tools you use and the job you want done. We'll suggest what to connect first and what to leave alone.",
+  "faqs": [
+    {"q": "Can an AI agent connect to any software?", "a": "No. It needs a way in, such as an API, a ready-made connector or an MCP server. Many popular business apps offer at least one, though sometimes only on a higher plan. Older desktop programs and niche industry systems may offer none. In that case the agent can prepare the information and a person enters it, or it can work from a scheduled export."},
+    {"q": "What is the difference between an API, Zapier and MCP?", "a": "An API is an app's own official doorway for other software. Zapier, Make and n8n are workflow tools that use those doorways for you, so you can link apps with little or no code. MCP is a shared standard that lets AI applications discover and use tools in a consistent way. They often work together: an agent might use MCP to reach a workflow that then calls an API."},
+    {"q": "Can an AI agent update my CRM automatically?", "a": "Yes, if the CRM allows it and the agent has permission. Begin with adding notes, which rarely hurts anything. Next allow it to create new contacts after checking for a match on phone or email. Hold back on editing existing records or merging duplicates until you've checked a few weeks of its work, because bad merges are painful to undo."},
+    {"q": "Do I need a developer to integrate an AI agent?", "a": "Not always. Common pairs such as a web form, a Google calendar and a well-known CRM can often be joined with ready-made connectors. You'll want technical help when an app has no connector, when two systems must stay in step both ways, or when a failure would cost real money. A good test: could you explain what happens if a step fails halfway through?"},
+    {"q": "Should I connect an AI agent to QuickBooks or my bank?", "a": "Leave the bank out. For accounting software, begin with the narrowest access available and a job like spotting unpaid invoices or drafting reminders for you to send. Keep creating bills, changing payees and recording payments with a person. Ask your accountant which records they rely on before any tool writes to the books. Our page on <a href=\"/industries/ai-for-accountants/\">AI for accounting firms</a> has more."}
+  ],
+  "related": [
+    ["/ai-agent-security/", "Limit what each connection can do", "Permissions, approvals and keys, in order of importance."],
+    ["/ai-automation-services/", "When plain automation is enough", "Some links between apps don't need an agent at all."],
+    ["/ai-receptionist-for-small-business/", "Connecting an agent to your phone line", "Call handling, booking and when to transfer to a person."] ] }
+-->
+<section>
+<h2>What does it mean to integrate an AI agent?</h2>
+<p>An agent with no connections can only talk. Once it can see your calendar, it can offer Tuesday at 2. Once it can write to your CRM, the caller's details are waiting when you open the record. Integration is what turns conversation into finished work.</p>
+<p>It's also where a small error can spread. So for every connection, answer three questions before anyone clicks Allow: What will it read? What will it change? Which system wins when two of them disagree?</p>
+</section>
+<section>
+<h2>API, Zapier, Make, n8n or MCP: which one do you need?</h2>
+<p>These words get thrown around in sales calls as if they were competitors. They're different layers. Think of an office building. The API is a door into one app. A workflow tool is a courier who knows many of the doors. MCP is an agreed door size, so new visitors don't need a custom key each time.</p>
+<div class="tbl"><table>
+<thead><tr><th scope="col">Option</th><th scope="col">Plain meaning</th><th scope="col">Good fit</th><th scope="col">Watch out for</th></tr></thead>
+<tbody>
+<tr><td>Built-in connector</td><td>An "Integrations" button inside an app you already pay for</td><td>Two common apps, one simple job</td><td>Few settings, and it may ask for wide access</td></tr>
+<tr><td>Zapier or Make</td><td>Hosted services that link apps with visual steps</td><td>Moving information between well-known apps</td><td>Charges that grow with activity, and steps that fail unnoticed</td></tr>
+<tr><td>n8n</td><td>A workflow tool you can use hosted or run on your own server</td><td>More complex steps, or wanting more control</td><td>If you host it, updates and backups are your job</td></tr>
+<tr><td>MCP</td><td>A shared standard for plugging tools into AI applications</td><td>An AI assistant that needs several tools in conversation</td><td>Who wrote the server, and which tools it exposes</td></tr>
+<tr><td>Direct API work</td><td>Custom code talking to an app's official interface</td><td>High volume, unusual rules, no connector available</td><td>Somebody has to maintain the code</td></tr>
+</tbody></table></div>
+<p>The official MCP site describes it as <a href="https://modelcontextprotocol.io/docs/getting-started/intro">an open-source standard for connecting AI applications to external systems</a> and compares it to a USB-C port (checked December 22, 2026). The comparison is handy with one caution: a port that fits everything will also fit things you shouldn't plug in.</p>
+<p>Pick the simplest row that does the job. A built-in connector that's slightly dull beats custom code that only one person understands.</p>
+</section>
+<section>
+<h2>Why start with read-only access?</h2>
+<p>Because looking is safe and changing isn't. During a read-only week you find out that half your appointments are typed in as all-day events, or that three staff members spell the same customer three ways. You want to learn that before the agent starts writing.</p>
+<p>Many systems let you choose. Google Calendar, for example, offers separate permissions for checking availability, viewing events, and viewing and editing events. They're listed in <a href="https://developers.google.com/workspace/calendar/api/auth">Google's calendar permission guide</a> (checked December 22, 2026), which advises developers to ask for the narrowest one they need. An agent that only offers open times needs to know when you're busy. It doesn't need to know you're at the dentist.</p>
+<aside class="note"><p><strong>Read the permission screen.</strong> If a scheduling tool asks to "see, edit, share and permanently delete" your calendars, stop and ask the provider for a narrower option. If there isn't one, connect a separate calendar that holds only bookable time.</p></aside>
+</section>
+<section>
+<h2>What order should you connect things in?</h2>
+<p>This order goes from easiest to undo to hardest. Finish one before starting the next. A sensible gate is a week or two of normal work with no surprises.</p>
+<ol class="steps">
+<li><h3>Your fact sheet</h3><p>Hours, services, prices and policies in one document the agent can read. It's the least risky connection and improves everything after it.</p></li>
+<li><h3>Calendar, availability only</h3><p>Include every calendar that affects your time, personal ones too, as busy blocks. Test daylight saving dates, lunch breaks and travel time between jobs.</p></li>
+<li><h3>Email, drafts only</h3><p>The agent writes into Drafts and a person sends. Point it at a label or shared inbox instead of the whole mailbox.</p></li>
+<li><h3>CRM, notes and new contacts</h3><p>Decide the matching rule first. Phone number plus email catches more duplicates than a name does. Add a "created by agent" tag so you can find and undo its work.</p></li>
+<li><h3>Calendar, booking</h3><p>Now let it create appointments. Have it check the slot again immediately before booking, and block it from moving or canceling events it didn't create.</p></li>
+<li><h3>Phone and text</h3><p>Live callers give you no chance to edit, so this comes after booking works. Set the transfer number, the after-hours plan and what happens when nobody picks up. Rules on automated calls, texts and recording vary, so check yours with an attorney.</p></li>
+<li><h3>Accounting, last</h3><p>Reading overdue invoices and drafting reminders is plenty for a first version. Money movement stays with people.</p></li>
+</ol>
+<p>Your own order can differ. A law office may never connect email at all, and a contractor may want the phone sooner. The principle holds either way: reversible first.</p>
+</section>
+<section>
+<h2>What breaks at the joins?</h2>
+<p>Most integration trouble comes from ordinary data problems. Test for these five on purpose:</p>
+<div class="cards">
+<div class="card"><h3>Duplicates</h3><p>Submit the same inquiry twice. You should end up with one contact and two notes, not two customers.</p></div>
+<div class="card"><h3>Half-finished jobs</h3><p>Disconnect the CRM and send a test booking. Does anyone find out that the appointment exists but the record doesn't?</p></div>
+<div class="card"><h3>Blank fields</h3><p>Leave out the phone number. The agent should ask for it, not write "N/A" or invent one.</p></div>
+<div class="card"><h3>Echoes</h3><p>If the CRM updates the calendar and the calendar updates the CRM, one change can bounce back and forth. Choose one direction.</p></div>
+<div class="card"><h3>Odd formats</h3><p>Try "next Friday," a number with an extension and a name with an accent or apostrophe.</p></div>
+</div>
+<p>Choose a master system for each kind of information and write it down. For instance, the calendar is right about times, the CRM is right about contact details and the accounting system is right about what's owed. When two disagree, the agent follows the master and flags the difference.</p>
+</section>
+<section>
+<h2>Fill this in before you ask for a quote</h2>
+<p>One copy per system. It gives any helper enough to price the work properly, and it often shows that you need fewer connections than you thought.</p>
+<pre class="copy">System and plan level: ____________________
+Who is the admin: ____________________
+The agent needs to READ: ____________________
+The agent needs to CREATE or CHANGE: ____________________
+The agent must NEVER: ____________________
+Volume per day, roughly: ____
+If this connection fails, we will: ____________________
+Which system is right if they disagree: ____________________</pre>
+<p>If you don't have an agent yet, begin with <a href="/ai-agent-setup/">the full setup process</a> and treat this page as the connection stage. If you have one and a connection has dropped, the <a href="/ai-agent-support/">troubleshooting table</a> will get you there faster. For budget planning, see <a href="/ai-agent-cost/">what drives the cost of an agent</a>, since each added system adds building, testing and upkeep.</p>
+</section>

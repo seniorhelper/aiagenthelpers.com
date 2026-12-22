@@ -1,0 +1,85 @@
+<!--meta
+{ "path": "/industries/ai-for-hvac-companies/", "type": "industry",
+  "title": "AI for HVAC Companies: Calls, Dispatch, Renewals",
+  "desc": "How an AI agent handles no-heat calls, dispatch rules, tune-up renewals and open estimates, and which calls must always go straight to a person.",
+  "crumb": "HVAC companies",
+  "h1": "AI for HVAC companies: what to hand over and what to keep",
+  "answer": "AI for HVAC companies works best on four jobs: answering after-hours calls, booking within your dispatch rules, renewing maintenance agreements, and chasing open estimates. It should never troubleshoot a gas smell or a carbon monoxide alarm. Those callers need to get outside, call 911, and reach a real person on your team.",
+  "service": "AI agent help for HVAC companies",
+  "topic": "AI agent for an HVAC company",
+  "cta_h": "Tell us what your on-call phone sounded like last January",
+  "cta_p": "We'll go through your after-hours calls, dispatch rules and open estimates, then suggest which one an agent should take first. The plan is free.",
+  "faqs": [
+    {"q": "Can an AI agent answer no-heat calls at 2 a.m.?", "a": "Yes, and it's one of the better uses. The agent asks a short set of questions, checks the answers against your on-call rules, and either rings the tech or offers the first morning slot. What it shouldn't do is walk a homeowner through opening a furnace panel. Keep its job to sorting, booking and waking the right person."},
+    {"q": "What should the agent do if a caller smells gas?", "a": "Stop booking at once. The caller should be told to leave the building on foot, stay off switches and phones inside, and call 911 and the gas utility from a safe spot. Your on-call person gets an alert at the same moment. No diagnosis, no trip-fee talk, no hold music. Test this path before any other."},
+    {"q": "Will it work with ServiceTitan, Housecall Pro or Jobber?", "a": "Often, but it depends on your plan and on what access the software gives outside tools. Before you pay for anything, ask to see a test booking land in your real calendar with the right job type, address and tech. If direct booking isn't possible, the agent can still collect the details and send a clean request to your dispatcher. Our <a href=\"/ai-agent-integration/\">integration page</a> covers what to check."},
+    {"q": "Can the agent quote repair prices over the phone?", "a": "Let it state prices you've already set in writing, such as the diagnostic fee, the after-hours fee and the cost of a maintenance plan. Don't let it guess at a compressor or a heat exchanger. A caller will remember that number, and your technician will be the one arguing about it in the driveway."},
+    {"q": "We already have an answering bot and it double-books. Do we start over?", "a": "Probably not. Double-booking usually traces back to a calendar the bot can't fully see, a missing drive-time buffer, or two tools writing to the same schedule. We look at it first, whoever built it, then quote the fix in writing. Bring two or three examples of bad bookings, because they shorten the search."}
+  ],
+  "related": [
+    ["/ai-receptionist-for-small-business/", "How an AI receptionist handles calls", "Greeting, transfers and messages in more depth"],
+    ["/ai-agent-support/", "Get a misbehaving agent fixed", "For bots that double-book or drop calls"],
+    ["/guides/ai-agent-testing/", "Test an agent before customers do", "A test plan you can run in an afternoon"] ] }
+-->
+<section>
+<h2>Which after-hours calls should wake a technician?</h2>
+<p>Most owners start here, because the on-call phone is what costs them sleep. The trouble is that "no heat" covers everything from a tripped breaker to an elderly couple in a 48-degree house. An agent can sort those calls, but only if you write down the sorting rules you carry in your head.</p>
+<p>Here's an example rule sheet. Change the temperatures and the wording to suit your climate and your crew.</p>
+<div class="tbl"><table>
+<thead><tr><th scope="col">What the caller says</th><th scope="col">What the agent does</th><th scope="col">Who hears about it</th></tr></thead>
+<tbody>
+<tr><td>Gas smell, or a carbon monoxide alarm sounding</td><td>Ends the booking script and gives the leave-and-call-911 message</td><td>On-call lead, by phone, immediately</td></tr>
+<tr><td>No heat, freezing outside, with a baby, an older adult or someone ill at home</td><td>Takes address and callback number, states the after-hours fee, rings the tech</td><td>On-call tech, then the backup if there's no pickup</td></tr>
+<tr><td>No heat, mild night, space heaters working</td><td>Offers tonight at the after-hours rate or the first morning slot</td><td>Tech only if the caller picks tonight</td></tr>
+<tr><td>Water dripping through a ceiling from the air handler</td><td>Asks whether the system is off, then follows your leak rule</td><td>On-call tech</td></tr>
+<tr><td>Odd noise, weak airflow, thermostat question</td><td>Books a normal visit</td><td>Dispatcher, in the morning summary</td></tr>
+</tbody></table></div>
+<p>Set a time limit on the pickup. If the first tech doesn't accept the job in, say, seven minutes, the agent moves to the second name and tells the customer what's happening. Without that rule, a sleeping technician turns into a silent failure.</p>
+</section>
+
+<section>
+<h2>Gas smells and carbon monoxide: the agent steps aside</h2>
+<p>This is the one part of the setup with no room for cleverness. The Consumer Product Safety Commission's advice for a sounding CO alarm is to get outside to fresh air right away and then call 911 (<a href="https://www.cpsc.gov/Safety-Education/Safety-Education-Centers/Carbon-Monoxide-Information-Center">CPSC carbon monoxide center</a>, checked December 22, 2026). For a suspected gas leak, the California Public Utilities Commission says to leave on foot, avoid flames and electrical switches, and not use a phone in the area where the gas is (<a href="https://www.cpuc.ca.gov/regulatory-services/safety/gas-safety-and-reliability-branch/emergency-response">CPUC gas emergency page</a>, checked the same day).</p>
+<p>So a long phone conversation is itself a hazard. Give the agent one short message and nothing to improvise:</p>
+<pre class="copy">Please leave the building now, and take everyone with you.
+Don't touch light switches or appliances on the way out.
+Once you're safely outside, call 911, then your gas utility.
+I'm alerting our on-call person right now. Please hang up and go.</pre>
+<p>Trigger it on loose wording too. People say "rotten eggs," "the beeping thing in the hall," or "we all have headaches and the furnace is running." Headache, dizziness and nausea are on the CPSC's symptom list, so treat a sick household with a running furnace as a possible CO call. A false alarm costs you one phone call.</p>
+</section>
+
+<section>
+<h2>Dispatch rules the agent needs in writing</h2>
+<p>Your dispatcher knows that Luis doesn't do boilers and that nobody books the far side of the county after three. The agent knows none of it. Before it touches the calendar, write out:</p>
+<ul class="check">
+<li>Zip codes you serve, and the ones that carry a travel charge</li>
+<li>Which techs handle heat pumps, boilers, mini-splits, rooftop units and refrigerant work</li>
+<li>How long each visit type blocks: tune-up, diagnostic, second opinion, install walk-through</li>
+<li>Buffers for drive time and supply-house runs</li>
+<li>How many same-day slots to hold back for agreement customers</li>
+<li>Brands or system types you turn away</li>
+</ul>
+<p>Then have it collect what a tech wants to know before the truck rolls: system type, rough age, filter size if they know it, where the unit sits, gate codes, dogs, and whether the caller owns or rents. A tenant often can't approve a repair, and finding that out on the doorstep wastes the trip.</p>
+</section>
+
+<section>
+<h2>Two quiet jobs that bring in work: agreements and old estimates</h2>
+<h3>Maintenance agreement renewals</h3>
+<p>Agreements lapse because nobody has time to call in October. An agent can read the expiry list each week and contact customers about to run out. The useful version is specific: it mentions the spring visit, says which visit is still owed, and offers two dates. If a member has paid for a tune-up they never received, the agent should book that visit before it asks for a renewal.</p>
+<h3>Estimate follow-up</h3>
+<p>A replacement quote is a big decision, and most homeowners go quiet while they compare. An example rhythm for a system replacement:</p>
+<ol class="steps">
+<li><h3>Day 2: a practical question</h3><p>"Did the quote make sense, and is there anything you'd like Dana to explain?" No discount and no pressure.</p></li>
+<li><h3>Day 6: answer the usual sticking point</h3><p>Send your own written explanation of the options quoted, such as single-stage against variable-speed. Leave rebates and tax credits to a person who has checked the current rules.</p></li>
+<li><h3>Day 14: ask for a yes, a no or a date</h3><p>A clear "no" helps too. The agent logs the reason, and after a season you'll know whether you lose on price, timing or trust.</p></li>
+<li><h3>Any reply: stop the sequence</h3><p>The moment a customer answers, the salesperson takes over. Nothing sours a sale like an automatic nudge sent an hour after they said yes.</p></li>
+</ol>
+</section>
+
+<section>
+<h2>Plan for the first heat wave, not the average Tuesday</h2>
+<p>An agent that behaves in April can cause havoc in July, when the calendar is full and every caller is hot. Give it a surge mode you can switch on yourself. In surge mode it stops offering tune-ups, tells callers the honest wait, puts agreement members first, and keeps a cancellation list so an empty slot gets filled.</p>
+<p>Agree on what it says when there's nothing left. "Our first opening is Thursday morning, and I can text you if one comes up sooner" keeps far more goodwill than a vague promise. If you use a phone agent, ask the provider how many calls it can take at once and what the next caller hears.</p>
+<p>The off-season is the time to build. Put your rules in place in a shoulder month, run a week of pretend calls, and fix the odd answers while the phones are calm. Our <a href="/ai-agent-setup/">agent setup service</a> follows that order. If you'd rather have somebody watch the agent through the busy months, look at <a href="/managed-ai-agents/">ongoing agent care</a>. And if you want to budget first, <a href="/ai-agent-cost/">the cost page</a> lists starting prices.</p>
+<aside class="note"><p><strong>Good first project:</strong> estimate follow-up. It never touches a safety call, it uses a list you already have, and you can read every message before it goes out.</p></aside>
+</section>

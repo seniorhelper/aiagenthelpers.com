@@ -1,0 +1,93 @@
+<!--meta
+{ "path": "/guides/is-openclaw-safe/", "type": "guide",
+  "title": "Is OpenClaw Safe? Security Facts for Business Owners",
+  "desc": "Is OpenClaw safe for business? Dated advisories, the malicious skills problem, what the project says itself, and a lock-down checklist you can use today.",
+  "crumb": "Is OpenClaw safe?",
+  "h1": "Is OpenClaw safe to use in a business?",
+  "answer": "OpenClaw can be reasonably safe for a careful owner who keeps it updated, private and limited to a few tools. It isn't safe to install on your main work computer and forget. Serious flaws have been found and patched, malicious add-ons have been published, and the project itself says no AI model is immune to manipulation.",
+  "topic": "OpenClaw security",
+  "cta_h": "Not sure how your OpenClaw is configured?",
+  "cta_p": "We'll go through the access, tools and skills with you on a screen share and explain what we'd change first. You keep the passwords.",
+  "faqs": [
+    {"q": "Has OpenClaw been hacked?", "a": "It depends what you mean. Researchers have reported serious flaws in the software, which the project patched, and criminals have uploaded malicious add-ons to its skills marketplace. We haven't found a primary source showing that the project's own official releases were tampered with. That's a statement about what we read on December 22, 2026, so check the project's advisories page for anything newer."},
+    {"q": "Is OpenClaw safe if it only runs on my own computer?", "a": "Safer, but not automatically safe. The flaw published on January 31, 2026 worked even when the Gateway accepted only local connections, because the victim's own browser made the outside connection after a click. Running locally also means the assistant may be able to reach your files and signed-in accounts. A spare machine with nothing sensitive on it limits what a mistake can cost."},
+    {"q": "Are ClawHub skills safe to install?", "a": "Some are, some haven't been. The project's own docs say to treat third-party skills as untrusted code and read them before enabling. Automated scans help, but Unit 42 documented malicious skills that had passed them. If nobody on your team can read the files and explain what they do, skip the skill or ask someone who can."},
+    {"q": "Can I let customers message my OpenClaw assistant?", "a": "We'd advise against it for a general-purpose install. Every stranger who can message it can try to talk it into something, and the project says one Gateway isn't a boundary between people who don't trust each other. For customer-facing work, use a separate agent with a narrow job and no access to private files, such as an <a href=\"/ai-receptionist-for-small-business/\">AI receptionist</a>."},
+    {"q": "What should I do if I think my OpenClaw was compromised?", "a": "Stop the Gateway and take the machine offline. From a different, clean device, change passwords and revoke every key and token the assistant could reach, including your AI model key, email and chat accounts. Keep the logs, because you'll need them to work out what happened. If customer data may be involved, talk to your lawyer and your insurer about notice duties before you wipe anything."},
+    {"q": "Does a high number of security advisories mean it's unsafe?", "a": "Not by itself. A long list can mean many flaws, many people looking for them, or both. What matters to you is whether fixes come out and whether you install them. A fixed flaw still hurts an owner who's running the old version, which is why a named person and a regular update day matter more than the count."}
+  ],
+  "related": [
+    ["/openclaw-setup/", "OpenClaw setup help", "The setup steps and a cautious first configuration"],
+    ["/ai-agent-security/", "AI agent security service", "A review for any agent, whoever built it"],
+    ["/guides/ai-policy-template/", "AI policy template", "Staff rules for what may be installed and shared"] ] }
+-->
+<section>
+<h2>The short version</h2>
+<p>OpenClaw is an assistant with hands. It can read files, use a browser and run commands on a computer, depending on what you allow. That makes it useful, and it means a mistake can do more than produce a bad paragraph.</p>
+<p>So "is it safe?" is really three questions. Is the software maintained? Are the add-ons trustworthy? Is <em>your</em> copy set up sensibly? The answers are yes, not always, and that's up to you. Everything below was checked on December 22, 2026.</p>
+</section>
+
+<section>
+<h2>What has actually gone wrong?</h2>
+<p>These are three well-documented examples, not a full history. The project publishes its fixes on a public <a href="https://github.com/openclaw/openclaw/security/advisories">security advisories page</a>, which ran to 73 pages of entries when we looked.</p>
+<div class="tbl"><table>
+<thead><tr><th scope="col">Date</th><th scope="col">What was reported</th><th scope="col">What it means for you</th></tr></thead>
+<tbody>
+<tr><td>January 31, 2026</td><td>A high-severity flaw let a crafted link steal the key to a user's Gateway and take it over. Versions up to 2026.1.28 were affected; 2026.1.29 fixed it. See the <a href="https://github.com/openclaw/openclaw/security/advisories/GHSA-g8p2-7wf7-98mq">project's advisory</a>.</td><td>One click was enough, even on a local-only install. Update promptly, and don't browse the web on the assistant's machine.</td></tr>
+<tr><td>February to May 2026</td><td>Palo Alto Networks' Unit 42 studied ClawHub, the skills marketplace, and found five harmful skills that hadn't been blocked. Two delivered programs that steal data from Macs. Its <a href="https://unit42.paloaltonetworks.com/openclaw-ai-supply-chain-risk/">June 23, 2026 report</a> also recounts an earlier campaign of 341 malicious skills found by Koi Security.</td><td>An add-on is software from a stranger. Being listed in the marketplace isn't proof that it's safe.</td></tr>
+<tr><td>November 19, 2026</td><td>A high-severity advisory said an agent that was meant to be restricted could change settings without approval, and so open the way to running commands. It was fixed in 2026.11.4, and in 2026.10.33 for the extended-stable line.</td><td>Restrictions can have bugs too. Use several layers, and check your version number.</td></tr>
+</tbody></table></div>
+<p>There's credit due as well. According to Unit 42, OpenClaw banned the accounts involved and deleted the skills it reported. The project had also added malware scanning for skills. Unit 42's examples still got past the scanners in use at the time, so a clean scan is a good sign and no more than that.</p>
+</section>
+
+<section>
+<h2>What does the project say about its own security?</h2>
+<p>Quite a lot, and it's more candid than many commercial products. The main points in the <a href="https://docs.openclaw.ai/gateway/security">official security documentation</a> are these:</p>
+<ul>
+<li><strong>One Gateway is one circle of trust.</strong> It suits one person or a team that trusts each other. It doesn't isolate hostile users who share it.</li>
+<li><strong>Access starts out cautious.</strong> The Gateway normally listens only on its own computer, and most channels give unknown senders a pairing code instead of a conversation.</li>
+<li><strong>Sandboxing is off by default.</strong> A sandbox is a walled-off area for the agent's tools. The docs say it isn't a perfect boundary but greatly limits what a tool can reach.</li>
+<li><strong>Manipulation isn't solved.</strong> The docs say no model is immune to hidden instructions, and tell you to rely on tool limits, approvals, sandboxing and allowlists for anything you can't afford to lose.</li>
+</ul>
+<p>That last point applies to every AI agent on the market. If the idea is new to you, read our plain-English page on <a href="/guides/prompt-injection/">prompt injection</a> next.</p>
+</section>
+
+<section>
+<h2>OpenClaw security checklist: how do you lock it down?</h2>
+<p>Work from the top. The first five items remove the most risk for the least effort.</p>
+<ul class="check">
+<li><strong>Move it off your main computer.</strong> Use a spare machine or a separate server, with no saved passwords, payroll or bank sessions.</li>
+<li><strong>Update it.</strong> Run <code>openclaw update status</code>, compare your version with the advisories page, and take a backup before a big jump.</li>
+<li><strong>Keep the Gateway private.</strong> It should listen on loopback only and require a token. Never open its port on your router.</li>
+<li><strong>Limit who can message it.</strong> For a single owner, the docs recommend an allowlist with your own ID over approving pairing codes.</li>
+<li><strong>Remove skills you don't use.</strong> For the rest, note who published each one and why you need it.</li>
+<li><strong>Block or gate commands.</strong> Set <code>tools.exec.mode</code> to deny, or to ask if you truly need commands.</li>
+<li><strong>Turn on sandboxing</strong> for any agent that reads web pages, email or files from other people.</li>
+<li><strong>Give it its own accounts.</strong> A separate mailbox, phone number and AI model key can be shut off without stopping your business.</li>
+<li><strong>Set a spending cap</strong> with your AI model provider, so a runaway loop is an annoyance and not a large bill.</li>
+<li><strong>Run the audit.</strong> Use the command below after every change, and put it on the calendar monthly.</li>
+</ul>
+<pre class="copy">openclaw security audit
+openclaw security audit --deep</pre>
+<p>The first command checks your settings. The second also tries a live check of the Gateway. The docs give an order for fixing what they find: open access combined with powerful tools first, then anything exposed to a network, then remote browser control, file permissions and plugins. There's also a <code>--fix</code> option for some items. Read the findings before you use it, so you know what's about to change.</p>
+<aside class="note"><p><strong>Write down the off switch.</strong> Keep a card with three things: how to stop the Gateway, where to cancel the AI model key, and where to sign the assistant out of each chat app. Test it once while you're calm.</p></aside>
+</section>
+
+<section>
+<h2>Who should not run OpenClaw?</h2>
+<p>Plenty of businesses will be better served by something simpler. We'd steer you elsewhere if any of these is true:</p>
+<ul>
+<li><strong>Nobody will own the updates.</strong> With this many fixes coming out, an install that nobody touches gets riskier every month.</li>
+<li><strong>It would have to live on the computer that runs the business.</strong> Wait until you have a separate place for it.</li>
+<li><strong>You handle medical, legal, tax or card data</strong> and haven't had the plan reviewed. Check your duties with your own lawyer or compliance adviser before an agent gets near those records.</li>
+<li><strong>You want the public to talk to it.</strong> Pick a narrow tool built for that one job.</li>
+<li><strong>You want one small task done.</strong> A simple automation may do it with far less access. Our <a href="/ai-automation-services/">automation help page</a> covers that option.</li>
+</ul>
+<p>On the other hand, it can suit a technically comfortable owner who has a spare machine, likes to control their own tools and will spend a little time each month on upkeep.</p>
+</section>
+
+<section>
+<h2>What should you check first this week?</h2>
+<p>If OpenClaw is already running in your business, answer five questions on paper. Which version is it? Which computer is it on? Who can message it? Which skills are installed? Can it run commands without asking? If you can't answer one of them, that's your starting point.</p>
+<p>Staff may also have installed it without telling anyone. Ask in a friendly way, because people hide tools when they expect trouble. Then try the <a href="/ai-agent-checkup/">free two-minute agent checkup</a> on each one you find.</p>
+</section>

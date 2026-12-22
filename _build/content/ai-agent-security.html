@@ -1,0 +1,88 @@
+<!--meta
+{ "path": "/ai-agent-security/", "type": "service",
+  "title": "AI Agent Security: Lock Down What Your Agent Can Do",
+  "desc": "The real AI agent risks for a small business and six controls that limit the damage: narrow access, own logins, approvals, safe keys, logs, an off switch.",
+  "crumb": "AI Agent Security",
+  "h1": "AI agent security for small businesses",
+  "answer": "AI agent security means limiting the damage an agent can do when it's wrong, tricked or broken. Give it its own login with the least access the job needs, require human approval for payments, deletions and mass messages, keep keys out of its instructions, record what it does, and practice switching it off.",
+  "service": "AI agent security review",
+  "topic": "Securing an AI agent",
+  "cta_h": "Find out what your agent can really touch",
+  "cta_p": "Tell us which accounts your agent is connected to and we'll talk through where the biggest exposure is. We look first, then quote any work in writing.",
+  "faqs": [
+    {"q": "Are AI agents safe for a small business to use?", "a": "They can be, for the right job with the right limits. The risk comes from the combination of access and independence. An agent that drafts emails for your review can't do much harm. One with your full mailbox, your payment system and no approval step can. Judge the setup, not the brand name: what can it reach, what can it do alone, and how quickly could you stop it?"},
+    {"q": "What are the biggest AI agent risks?", "a": "For most small firms: too much access, shared logins, keys pasted into places they don't belong, unapproved actions that can't be undone, and add-ons from unknown publishers. There's also the risk that someone plants instructions in an email or web page the agent reads. We cover that one separately in the <a href=\"/guides/prompt-injection/\">prompt injection guide</a>."},
+    {"q": "Can an AI agent leak customer data?", "a": "Yes. It might include one customer's details in a reply to another, send a file to the wrong address, or pass data to an outside tool you didn't realize was involved. Reduce the odds by giving it only the fields it needs and blocking bulk exports. If you hold health, financial or legal records, ask your own compliance adviser what rules apply before connecting anything."},
+    {"q": "Should an AI agent have its own email account?", "a": "In most cases, yes. A separate account lets you see what the agent did, limit its reach and shut it off without locking out a person. If it has to work from a shared address such as info@, look for a way to give it delegated or limited access to that mailbox. Avoid connecting the owner's personal inbox, because password resets for everything else tend to land there."},
+    {"q": "Does an off switch need to be a real button?", "a": "No, but it has to work without the person who built the agent. A workflow toggle, a disabled user account or a revoked connection all count. Write the steps on one page, keep it where two people can find it, and try it every few months. Afterward, confirm the agent has truly stopped, since a second workflow can sometimes keep running."},
+    {"q": "Can you make an AI agent completely secure?", "a": "No, and be wary of anyone who says so. The practical goal is that a bad day stays small: a limited login, a cap on spending, a person in front of the irreversible actions and a record you can check afterward. A review finds the gaps and closes the worst ones first. It isn't a certification or a guarantee."}
+  ],
+  "related": [
+    ["/guides/prompt-injection/", "Prompt injection in plain English", "How text inside an email can give your agent orders."],
+    ["/guides/ai-policy-template/", "An AI policy you can adapt", "Sets the rules for staff, not only for the agent."],
+    ["/guides/is-openclaw-safe/", "Is OpenClaw safe?", "The same questions applied to one popular tool."] ] }
+-->
+<section>
+<h2>What are the main AI agent risks?</h2>
+<p>A chatbot that's wrong gives a bad answer. An agent that's wrong takes a bad action, using whatever logins you gave it. That's the difference that matters.</p>
+<p>The OWASP Gen AI Security Project, a community of security practitioners, published its <a href="https://genai.owasp.org/2025/12/09/owasp-top-10-for-agentic-applications-the-benchmark-for-agentic-security-in-the-age-of-autonomous-ai/">Top 10 for Agentic Applications</a> on December 9, 2025. It's written for technical teams, so here are the five entries we think a small business should look at first, in everyday terms. The examples are ours.</p>
+<div class="tbl"><table>
+<thead><tr><th scope="col">OWASP risk</th><th scope="col">What it could look like in your office</th><th scope="col">The control that helps most</th></tr></thead>
+<tbody>
+<tr><td>Tool misuse (ASI02)</td><td>Asked to "clean up old contacts," it deletes 3,000 of them. It was allowed to.</td><td>Remove the delete permission</td></tr>
+<tr><td>Identity and privilege abuse (ASI03)</td><td>It runs on the owner's login, so it can open payroll even though its job is scheduling.</td><td>Its own limited account</td></tr>
+<tr><td>Supply chain vulnerabilities (ASI04)</td><td>A free add-on from an unknown publisher can read everything the agent reads.</td><td>An approved list of add-ons</td></tr>
+<tr><td>Memory and context poisoning (ASI06)</td><td>A false "fact" gets saved in its memory and shapes answers for weeks.</td><td>Review and clear stored memory</td></tr>
+<tr><td>Human-agent trust exploitation (ASI09)</td><td>Its request sounds so sure that a busy manager clicks Approve without reading.</td><td>Fewer, clearer approvals</td></tr>
+</tbody></table></div>
+<p>The first entry on OWASP's list, agent goal hijack, includes hidden instructions in things the agent reads. It deserves its own page, so we gave it one: <a href="/guides/prompt-injection/">how prompt injection works and what to do</a>.</p>
+</section>
+<section>
+<h2>Six controls that keep a mistake small</h2>
+<p>Do these in order. The first two remove more risk than anything you could write in the agent's instructions, because a permission it doesn't have can't be talked around.</p>
+<ol class="steps">
+<li><h3>Cut access to the minimum</h3><p>List each connected system, then write the verbs the job needs: read, create, edit, send, delete. Turn off every verb that isn't on the list. An agent that summarizes email needs to read. It doesn't need to send or delete. OWASP's <a href="https://genai.owasp.org/agentic-applications-2026/asi02-tool-misuse-and-exploitation/">tool misuse guidance</a> uses much the same example.</p></li>
+<li><h3>Give it its own accounts</h3><p>Create a user such as "scheduling-agent" in each system, with the lowest role that works. Never share a staff member's login. Then the activity history shows who did what, and you can disable the agent without disabling Maria.</p></li>
+<li><h3>Put a person in front of the irreversible</h3><p>Require approval to pay, refund, delete, sign, publish, change bank details or message more than a handful of people. The block should live in the software, where possible, so the action can't happen until someone approves it.</p></li>
+<li><h3>Handle keys like cash</h3><p>API keys belong in the tool's credentials or secrets area. They don't belong in the agent's instructions, a spreadsheet, a chat message or a screen recording. Use a different key for each agent, and replace a key whenever someone with access leaves.</p></li>
+<li><h3>Keep logs a person can read</h3><p>For each action you want the time, what triggered it, which account it used, what it changed and who approved it. Restrict who can open the logs, since they can contain customer details too.</p></li>
+<li><h3>Practice the off switch</h3><p>Time yourself. If stopping the agent takes longer than making a cup of coffee, simplify the steps. Include how to revoke its access from the other side, in case the agent's own dashboard won't load.</p></li>
+</ol>
+</section>
+<section>
+<h2>Which actions should need approval?</h2>
+<p>Asking a person to approve everything sounds careful but wears people down. NIST, the US standards agency, collected over 600 responses to its February 2026 concept paper on agent identity. In its <a href="https://pages.nist.gov/nccoe-ai-identity/summary-of-comments.html">summary of those comments</a>, it reports warnings about "consent fatigue," where people click through prompts without reviewing them, and support for keeping approval for high-impact actions. That page sums up public input and isn't an official rule. We read it on December 22, 2026.</p>
+<p>A simple three-lane split works for most offices:</p>
+<div class="cards">
+<div class="card"><h3>Go ahead</h3><p>Easy to undo and seen only by staff. Examples: tagging an email, drafting a reply, adding a note to a record.</p></div>
+<div class="card"><h3>Ask first</h3><p>A customer sees it, or it's awkward to reverse. Examples: sending a quote, canceling a visit, changing contact details.</p></div>
+<div class="card"><h3>Never</h3><p>The loss could be serious. Examples: changing where payments go, exporting the customer list, creating admin users.</p></div>
+</div>
+<p>A useful approval request says what will happen, to whom and how much is involved. "Send the $480 quote to J. Alvarez?" can be checked at a glance. "Proceed with next step?" can't.</p>
+</section>
+<section>
+<h2>A 20-minute access check you can do today</h2>
+<p>Open the admin page of each system your agent uses and answer these. Any "no" or "don't know" goes on the fix list.</p>
+<ul class="check">
+<li>Can I name every account the agent is connected to?</li>
+<li>Does it have its own user in each one?</li>
+<li>Is that user something less than an administrator?</li>
+<li>Is two-step login on for the people who control the agent?</li>
+<li>Do I recognize every add-on, plugin and connected app?</li>
+<li>Is there a spending limit at the AI provider?</li>
+<li>Have former staff and past contractors been removed?</li>
+<li>Could I see what it did last Tuesday at 3 p.m.?</li>
+<li>Does someone besides me know how to stop it?</li>
+</ul>
+<aside class="note"><p><strong>Found a key somewhere it shouldn't be?</strong> Deleting the message isn't enough, because copies may exist. Create a new key, switch the agent to it, cancel the old one, then check the usage page for activity you don't recognize.</p></aside>
+</section>
+<section>
+<h2>What instructions can't do for you</h2>
+<p>It's tempting to handle security with a long list of rules in the prompt: never share prices, never email outsiders, never delete. Those lines are worth having. They shape behavior on a normal day. They're still requests to a system that interprets language, and it can misread them.</p>
+<p>So treat the prompt as a staff handbook and permissions as the locks on the doors. Whenever a rule would really hurt you if it were broken, find the lock that enforces it. "Don't delete invoices" becomes an accounting role without delete rights. "Don't spend over $50" becomes a cap at the provider.</p>
+</section>
+<section>
+<h2>How a security review works with us</h2>
+<p>We go through the access list with you by screen share, so you stay signed in and nothing needs to be handed over. You end up with a ranked list: close this now, fix this soon, live with this. We can make the changes, or you or your IT person can.</p>
+<p>It works for agents built by anyone, including the one your nephew put together. If you're still planning, it's cheaper to build limits in during <a href="/ai-agent-integration/">the connection stage</a> than to add them later. If something has already gone wrong, follow the <a href="/ai-agent-support/">first 10 minutes checklist</a> before you do anything on this page.</p>
+</section>

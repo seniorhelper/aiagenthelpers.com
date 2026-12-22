@@ -1,0 +1,90 @@
+<!--meta
+{ "path": "/guides/why-ai-agents-fail/", "type": "guide",
+  "title": "Why AI Agents Fail: 9 Causes and How to Fix Them",
+  "desc": "Made-up answers, double bookings, silent stops. See the specific reasons AI agents fail, how to spot each one and the fix to try first.",
+  "crumb": "Why AI agents fail",
+  "h1": "Why AI agents fail, and how to fix each mistake",
+  "answer": "AI agents usually fail for ordinary reasons: vague instructions, outdated information, too much access, broken connections, no rule for handing off to a person, and nobody checking the work. Made-up answers are one part of it. Find the first step that went wrong in the activity log, fix that step, then retest.",
+  "topic": "Fixing an AI agent that makes mistakes",
+  "cta_h": "Is your agent making one of these mistakes?",
+  "cta_p": "Tell us what it did and what it should have done. We look first, then quote in writing, even if somebody else built it.",
+  "faqs": [
+    {"q": "What is an AI agent hallucination?", "a": "It's when the system states something false as though it were fact, such as a refund policy you don't have. NIST calls this confabulation. With an agent there's an extra twist: it can also report an action that never happened, like \"I've booked you in.\" Check important claims against the source system, and have the agent confirm that a booking exists before it tells the customer."},
+    {"q": "Can AI hallucinations be stopped completely?", "a": "Don't plan on it. You can make them rarer by giving the agent a short, current set of approved facts, telling it to say when it doesn't know, and having it look up prices and dates instead of recalling them. Then assume one will slip through. Keep a person on anything that would cost real money or harm someone if it were wrong."},
+    {"q": "Why did my AI agent work in the demo but fail with customers?", "a": "Demos use tidy requests. Customers misspell things, ask two questions at once, change their minds and leave out the address. Collect twenty real messages, including the messy ones, and run them through the agent in a test account. The failures will usually cluster around a few gaps in the instructions, and those are what you fix first."},
+    {"q": "Should I turn my AI agent off if it makes a mistake?", "a": "Pause it if the mistake involves money, private information, safety or messages going to the wrong people. For smaller errors, you can often switch it to draft-only, so a person sends everything while you find the cause. Save the conversation and the activity log before you change any settings, because that record is the quickest way to find what went wrong."},
+    {"q": "Is a better AI model the fix?", "a": "Occasionally, but check the cheaper causes first. A stronger model still can't see a price list you forgot to update, and it can't use a login that has expired. If the instructions, information and connections are all sound and the agent still misreads requests, test another model on the same set of examples and compare the results side by side."},
+    {"q": "Who is responsible when an AI agent gets something wrong?", "a": "Plan as though your business is, because your customer dealt with you and not with the software. What the law says depends on the facts, your contracts and your state, so ask your own attorney. In practice, name one employee who owns the agent, reviews its work and has the authority to shut it off."}
+  ],
+  "related": [
+    ["/ai-agent-support/", "Get a misbehaving agent fixed", "Hands-on help, including agents built by someone else."],
+    ["/guides/ai-agent-testing/", "A test plan you can run in a spreadsheet", "Catch these failures before a customer does."],
+    ["/managed-ai-agents/", "Ongoing care for your agents", "Someone to watch the logs and connections for you."]
+  ] }
+-->
+<section>
+<h2>What are the most common AI agent mistakes?</h2>
+<p>When an agent goes wrong, people tend to blame "the AI." The cause is often duller than that, which is good news, because dull problems can be fixed. Find your symptom in the table, then read the matching section.</p>
+<div class="tbl"><table>
+<thead><tr><th scope="col">What you see</th><th scope="col">Likely cause</th><th scope="col">Try this first</th></tr></thead>
+<tbody>
+<tr><td>Invents a price or policy</td><td>No approved source, or no permission to say "I don't know"</td><td>Give it one fact sheet and a fallback sentence</td></tr>
+<tr><td>Quotes last year's price</td><td>Old documents still connected</td><td>Remove old copies, date the current one</td></tr>
+<tr><td>Says "done" when it isn't</td><td>Never checks the result of its action</td><td>Make it read the record back before confirming</td></tr>
+<tr><td>Books or emails twice</td><td>A retry after a slow response</td><td>Check for an existing record before creating one</td></tr>
+<tr><td>Goes quiet</td><td>Expired login or changed form</td><td>Reconnect, then add a failure alert</td></tr>
+<tr><td>Changes the wrong record</td><td>Weak matching, too much access</td><td>Require two matching details</td></tr>
+<tr><td>Traps an upset customer</td><td>No handoff rule</td><td>List the words and situations that go to a person</td></tr>
+<tr><td>Obeys text inside an email</td><td>Treats outside content as orders</td><td>Limit its tools and add approvals</td></tr>
+<tr><td>Slowly gets worse</td><td>Nobody owns it</td><td>Name an owner and a weekly review</td></tr>
+</tbody></table></div>
+</section>
+
+<section>
+<h2>Why do AI agents make things up?</h2>
+<p>A language model produces likely-sounding text. NIST's <a href="https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf">Generative AI Profile</a> (published July 2024, checked December 22, 2026) says false but confident output is a natural result of how these models are designed, and warns that the confident tone is part of what leads people to act on it.</p>
+<h3>1. It has no approved answer</h3>
+<p>Example: a customer asks whether you charge for estimates. Your instructions never mention it, so the agent offers the common answer, "Estimates are free." Yours cost $89. <strong>Fix:</strong> add the fact, then add a rule such as: "If the answer isn't in the fact sheet, say you'll have someone confirm it, and create a callback task."</p>
+<h3>2. It has too many answers</h3>
+<p>Someone connected the whole shared drive, including a 2023 price list and a draft policy that was never adopted. The agent can't tell which one counts. <strong>Fix:</strong> make a folder holding only current, approved documents and connect that folder alone. Put an "effective date" line at the top of each one.</p>
+</section>
+
+<section>
+<h2>Why does an agent say it did something it didn't do?</h2>
+<h3>3. It reports the plan as the result</h3>
+<p>The agent sent a booking request, the calendar rejected it, and the customer was told "You're all set for Tuesday." <strong>Fix:</strong> split the job in two. First create the booking. Then look it up. The confirmation message may only go out if the lookup finds the booking, and otherwise a person gets an alert.</p>
+<h3>4. It repeats a step</h3>
+<p>If a tool responds slowly, the workflow may try again. Both attempts go through, and a customer gets two invoices. <strong>Fix:</strong> give each request a reference number and have the agent search for that number before it creates anything. Ask your builder, "What happens if this step runs twice?" It's a fair question and they should have an answer.</p>
+<h3>5. A connection broke and nobody heard</h3>
+<p>Passwords change, access expires and somebody renames a form field. The agent stops, or carries on with a blank where the phone number should be. <strong>Fix:</strong> send failures to an inbox a person reads daily. Add a simple "no activity" alert too: if you normally get ten leads a day and the agent has logged none by noon, someone should look. If yours keep dropping, see our help with <a href="/ai-agent-integration/">agent connections</a>.</p>
+</section>
+
+<section>
+<h2>Why does an agent act on the wrong person or the wrong orders?</h2>
+<h3>6. It matched on one weak detail</h3>
+<p>Two customers are called Maria Lopez. The agent picks the first and moves her appointment. <strong>Fix:</strong> require two details, such as phone number and street address. If more than one record fits, it has to ask. While you're in the settings, take away any permission the job doesn't need. An agent that only reschedules shouldn't be able to delete.</p>
+<h3>7. It followed instructions hidden in a message</h3>
+<p>An email or web page can contain text aimed at the agent, such as a line telling it to forward your files. Better wording in your instructions helps a little, but it won't hold by itself. <strong>Fix:</strong> limit what the agent can send, and to whom, and put approvals on risky actions. Our <a href="/guides/prompt-injection/">plain-English prompt injection guide</a> explains how this works.</p>
+</section>
+
+<section>
+<h2>What people problems make AI agents fail?</h2>
+<h3>8. Nobody told it when to stop</h3>
+<p>A customer writes "this is the third time I've asked" and receives a cheerful request for more information. <strong>Fix:</strong> write a handoff list. Good entries include a request for a person, a complaint, a legal threat, an injury, a refund, and two failed attempts at the same question. Pass along the whole conversation so the customer doesn't have to repeat it.</p>
+<h3>9. Nobody owns it</h3>
+<p>You raised prices in March. The website changed, the invoices changed, and the agent didn't. <strong>Fix:</strong> put one name beside it. That person reads ten conversations a week and is on the list whenever a price, policy or phone number changes.</p>
+<aside class="note"><p><strong>Watch out for trust that grows too quickly.</strong> After two good weeks, people stop reading what they approve. Now and then, have someone check a finished item in detail, from the first message to the final record.</p></aside>
+</section>
+
+<section>
+<h2>How do you find what went wrong?</h2>
+<ol class="steps">
+<li><h3>Limit the damage</h3><p>Pause the agent or set it to draft-only. If a customer was given wrong information, contact them yourself.</p></li>
+<li><h3>Save the evidence</h3><p>Keep the conversation, the activity log, the time and the version of the instructions that was live.</p></li>
+<li><h3>Find the first wrong step</h3><p>Read from the top. The bad email at the end may have started with a wrong lookup four steps earlier.</p></li>
+<li><h3>Name the cause</h3><p>Was it instructions, information, access, connection or handoff? If you can't choose one, you haven't gone back far enough.</p></li>
+<li><h3>Change one thing</h3><p>Fix that cause only, so you can tell whether it worked.</p></li>
+<li><h3>Rerun the failure</h3><p>Try the original request, three variations of it, and a few jobs that used to work. Keep the failed request in your permanent test set.</p></li>
+</ol>
+<p>If the log doesn't exist or you can't get into it, fix that before anything else. You can't repair what you can't see. The <a href="/ai-agent-checkup/">free agent checkup</a> will help you spot other gaps, such as missing alerts or no named owner.</p>
+</section>
