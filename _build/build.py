@@ -78,7 +78,7 @@ def page(path, title, desc, body, graph=(), cls="page", noindex=False, extra="")
 <meta name="referrer" content="strict-origin-when-cross-origin"><meta name="theme-color" content="#ffc531"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/assets/img/icon-180.png"><link rel="manifest" href="/site.webmanifest">
 <meta property="og:type" content="website"><meta property="og:site_name" content="AI Agent Helpers"><meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}"><meta property="og:url" content="{url}"><meta property="og:image" content="{B}/assets/img/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="AI Agent Helpers: setup, repair and care for AI agents"><meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="/assets/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="{asset('assets/css/site.css')}"><script src="{asset('assets/js/site.js')}" defer></script>{ga}
-<script type="application/ld+json">{ld}</script></head><body class="{cls}">{header(path)}<main id="main">{body}</main>{foot}{extra}</body></html>
+<script type="application/ld+json">{ld}</script><script src="/install.js" defer></script></head><body class="{cls}">{header(path)}<main id="main">{body}</main>{foot}{extra}</body></html>
 '''
 
 
